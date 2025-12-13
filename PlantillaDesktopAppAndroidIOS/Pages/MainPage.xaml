@@ -1,0 +1,66 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PlantillaDesktopAppAndroidIOS.MainPage"
+            xmlns:pages="clr-namespace:PlantillaDesktopAppAndroidIOS.Pages"
+             Title="{Binding Title}"
+             BackgroundColor="White">
+
+    <Grid RowDefinitions="Auto, Auto, Auto, *"
+          Padding="30"
+          RowSpacing="15">
+
+        <Label Grid.Row="0"
+               Text="Bienvenido"
+               FontSize="30"
+               FontAttributes="Bold"
+               TextColor="{StaticResource Black}"
+               HorizontalOptions="Center"
+               Margin="0, 20, 0, 10" />
+
+        <VerticalStackLayout Grid.Row="1" Spacing="5">
+            <Label Text="Nombre de Usuario:"
+                   FontSize="16"
+                   TextColor="Black"/>
+            <Entry Placeholder="Introduce tu nombre de usuario"
+                   x:Name="UsernameEntry"
+                   Keyboard="Email"
+                   ClearButtonVisibility="WhileEditing"
+                   Style="{StaticResource StyledEntry}"
+                   />
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Grid.Row="2" Spacing="5">
+            <Label Text="Contraseña:"
+                   FontSize="16"
+                   TextColor="Black"/>
+            
+            <Entry Placeholder="Introduce tu contraseña"
+                   IsPassword="True"
+                   x:Name="PasswordEntry"
+                   ClearButtonVisibility="WhileEditing" 
+                   Style="{StaticResource StyledEntry}"/>
+            
+            <Label Text="¿Olvidaste tu contraseña?"
+                   TextColor="Black"
+                   HorizontalOptions="End"
+                   TextDecorations="Underline">
+                
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnForgotPasswordTapped" />
+                </Label.GestureRecognizers>
+            </Label>
+
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Grid.Row="3" Spacing="5">
+        <Label  x:Name="LErrorUS"/>
+        <Button Grid.Row="3"
+                Text="INICIAR SESIÓN"
+                Clicked="ButtonLogin_Clicked"
+                BackgroundColor="{StaticResource Red}"
+                />
+        </VerticalStackLayout>
+
+    </Grid>
+</ContentPage>

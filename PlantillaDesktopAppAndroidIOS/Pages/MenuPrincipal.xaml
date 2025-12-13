@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PlantillaDesktopAppAndroidIOS.Pages.MenuPrincipal"              
+             Title="Menu Principal">
+
+        <ContentPage.ToolbarItems>
+
+        <ToolbarItem Text="Logout" Priority="1" Order="Secondary" Clicked="OnLogoutClicked" />
+
+</ContentPage.ToolbarItems>
+
+<ContentPage.Content>
+
+        <ScrollView>
+            <Grid Margin="5">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="130" />
+                    <RowDefinition Height="130" />
+                    <RowDefinition Height="130" />
+
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="115" />
+                    <ColumnDefinition Width="115" />
+                    <ColumnDefinition Width="115" />
+                </Grid.ColumnDefinitions>
+                <Label  Grid.Column="0"  Grid.Row="0" Grid.ColumnSpan="1"  Text="Entradas"   />
+                <Button Grid.Column="1" Grid.Row="0" Text="Mover por HU's (Individual)" x:Name="Btn2" Clicked="Btn2_Clicked"/>
+                <Button Grid.Column="2" Grid.Row="0" Text="Mover varios materiales (Masivo)" x:Name="Btn1"  />
+
+
+                <Label  Grid.Column="0"  Grid.Row="2" Grid.ColumnSpan="1"  Text="Salidas"   />
+                <Button Grid.Column="1" Grid.Row="2" Text="Desbloqueo por HU's" x:Name="Btn3"  />
+                <Button Grid.Column="2" Grid.Row="2" Text="Desbloqueo de varios materiales" x:Name="Btn4"  />
+                <Entry   Grid.Row="4"  Placeholder="Nomina" x:Name="inUsuario" IsEnabled="False" IsReadOnly="False" IsVisible="False"/>
+
+                <!--<Button Grid.Column="0" Grid.Row="0" Text="Prensas Platinas" x:Name="Btn3"  /> 
+          <Button Grid.Column="2" Grid.Row="0" Text="Embarques" x:Name="Btn5"  />
+          
+          <Button Grid.Column="0" Grid.Row="0" Text="Ruteo materiales"  x:Name="Btn4"  />
+           <Button Grid.Column="1" Grid.Row="0" Text="Ruteo Estampados"  x:Name="Btn6" Clicked="Btn6_Clicked"/> 
+          <Button Grid.Column="1" Grid.Row="0" Text="Mover a Presurtido"  x:Name="Btn7" Clicked="Btn7_Clicked" />
+          <Button Grid.Column="2" Grid.Row="0" Text="Surtir Línea" x:Name="Btn8" Clicked="Btn8_Clicked" />
+           <Button Grid.Column="0" Grid.Row="1" Text="Totero" x:Name="Btn9" Clicked="Btn9_Clicked" />
+          <Button Grid.Column="2" Grid.Row="1" Text="Campaña" x:Name="Btn13" Clicked="Btn13_Clicked" />
+          <Button Grid.Column="1" Grid.Row="1" Text="Cuarentena" x:Name="Btn11"  Clicked="Btn11_Clicked"/>
+          <Button Grid.Column="0" Grid.Row="1" Text="MetalFinish" x:Name="Btn12" Clicked="Btn12_Clicked" />
+         <Button Grid.Column="2" Grid.Row="3" Text="Estantes" x:Name="Btn14" Style="{StaticResource BtnWarning}" Clicked="Btn13_Clicked_1" />
+         
+         <Button Grid.Column="1" Grid.Row="3" Text="Column 1, Row 1"  />
+          <Button Grid.Column="2" Grid.Row="3" Text="Column 1, Row 1" />-->
+
+            </Grid>
+
+
+        </ScrollView>
+    </ContentPage.Content>
+</ContentPage>
