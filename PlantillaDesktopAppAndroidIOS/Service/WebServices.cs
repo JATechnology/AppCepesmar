@@ -1,4 +1,6 @@
 ﻿
+using System.Net.Http;
+using System.Threading.Tasks;
 using PlantillaDesktopAppAndroidIOS.Model;
 using System;
 using System.Collections.Generic;
@@ -51,6 +53,5 @@ namespace PlantillaDesktopAppAndroidIOS.Service
                 return BuildResponse(httpResponse);
             }
         }
-
     }
 }

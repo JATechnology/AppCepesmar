@@ -19,10 +19,15 @@ namespace PlantillaDesktopAppAndroidIOS
 
         private async void ButtonLogin_Clicked(object sender, EventArgs e)
         {
+
+            try
+            {
+
+          
             string usuario=UsernameEntry.Text;
             string pass = PasswordEntry.Text;
 
-            string response = JsonSerializer.Serialize(service.Get(usuario, pass));
+            string response = JsonSerializer.Serialize(service.Getosd(usuario, pass));
 
 
 
@@ -54,8 +59,13 @@ namespace PlantillaDesktopAppAndroidIOS
                 await DisplayAlertAsync("Error", "Credenciales inválidas.", "OK");
             }
 
+            }
+            catch (Exception ex)
+            {
+                await DisplayAlertAsync("Error", $"Ocurrió un error: {ex.Message}", "OK");
+                return;
+            }
 
-          
 
         }
 

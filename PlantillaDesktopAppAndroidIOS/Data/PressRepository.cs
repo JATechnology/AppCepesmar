@@ -9,16 +9,19 @@ namespace PlantillaDesktopAppAndroidIOS.Data
     {
 
         private readonly WebServices _webServices;
-
+        private readonly HttpClient _httpClient;
         public PressRepository()
         {
-            _webServices = new WebServices();
+           
+           _webServices = new WebServices();
         }
 
-        public string Get(string usuario, string contra)
+        public string Getosd(string usuario, string contra)
         {
+            
+
             string url = "?user=" + usuario + "&pass=" + contra;
-            var response = _webServices.Get(ValuesServices.ApiUrl + url);
+            var response = _webServices.Get(ValuesServices.ApiUrlAnd + url);
             string msg = response.Content;
             return msg;
         }

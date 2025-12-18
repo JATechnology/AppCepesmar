@@ -10,4 +10,9 @@ namespace PlantillaDesktopAppAndroidIOS.Model
         public string Content { get; set; }
         public HttpStatusCode HttpStatusCode { get; set; }
     }
+
+    public class repuestalog
+    {
+        public string respuesta { get; set; }
+    }
 }
