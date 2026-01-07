@@ -14,11 +14,12 @@ namespace PlantillaDesktopAppAndroidIOS.Service
 
 
 
-        public static readonly string DbName = "notiXamarinDb.db";
+        public static readonly string DbName = "notiMauiDb.db";
         public static string GetDbPath()
         {
             string folder = System.Environment.GetFolderPath(System.Environment.SpecialFolder.Personal);
             return System.IO.Path.Combine(folder, DbName);
         }
     }
-    }
+}
+   
