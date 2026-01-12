@@ -3,6 +3,7 @@ using PlantillaDesktopAppAndroidIOS.Classes;
 using PlantillaDesktopAppAndroidIOS.Pages;
 using Microsoft.Maui.Controls; // Esta es la importante
 using Application = Microsoft.Maui.Controls.Application;
+using PlantillaDesktopAppAndroidIOS.Service;
 using NavigationPage = Microsoft.Maui.Controls.NavigationPage;
 
 
@@ -10,23 +11,25 @@ namespace PlantillaDesktopAppAndroidIOS
 {
     public partial class App : Application
     {
+
+
         public App()
         {
             InitializeComponent();
 
 
 
-          /*  MainPage = new ContentPage
-            {
-                Content = new ActivityIndicator
-                {
-                    IsRunning = true,
-                    HorizontalOptions = LayoutOptions.Center,
-                    VerticalOptions = LayoutOptions.Center
-                }
-            };
-            // 2. Iniciar la lógica de decisión de sesión de forma asíncrona
-            Task.Run(InitializeApp);*/
+            /*  MainPage = new ContentPage
+              {
+                  Content = new ActivityIndicator
+                  {
+                      IsRunning = true,
+                      HorizontalOptions = LayoutOptions.Center,
+                      VerticalOptions = LayoutOptions.Center
+                  }
+              };
+              // 2. Iniciar la lógica de decisión de sesión de forma asíncrona
+              Task.Run(InitializeApp);*/
 
             /*
                         if (SessionService.IsLoggedIn())
@@ -45,67 +48,57 @@ namespace PlantillaDesktopAppAndroidIOS
                     }
                    */
 
+
         }
 
-
-        // 💡 ANULACIÓN DE CREATEWINDOW
-        protected override Window CreateWindow(IActivationState activationState)
+        protected override Window CreateWindow(IActivationState? activationState)
         {
-            // 1. Llamamos a InitializeApp. Esto devuelve inmediatamente un objeto Task<Page>.
             Task<Page> initialPageTask = InitializeApp();
 
-            // 2. Creamos una página temporal (Splash Screen) mientras esperamos.
-            // Esto se hace solo para asegurar que la ventana tenga contenido inicial inmediatamente.
+            // Pantalla de carga (Splash)
             Page loadingPage = new ContentPage
             {
-                Title = "Cargando...",
-                Content = new ActivityIndicator
+                Content = new VerticalStackLayout
                 {
-                    IsRunning = true,
-                    HorizontalOptions = LayoutOptions.Center,
-                    VerticalOptions = LayoutOptions.Center
+                    VerticalOptions = LayoutOptions.Center,
+                    Children = {
+                    new ActivityIndicator { IsRunning = true, Color = Colors.Purple },
+                    new Label { Text = "Verificando sesión...", HorizontalTextAlignment = TextAlignment.Center }
+                }
                 }
             };
 
-            // 3. Creamos la ventana con la página de carga TEMPORAL.
             Window window = new Window(loadingPage);
 
-            // 4. Asignamos un evento para actualizar el contenido de la ventana
-            // tan pronto como la tarea asíncrona termine.
             initialPageTask.ContinueWith(t =>
             {
-                // Asegurarse de que el cambio a la UI se haga en el hilo principal
                 MainThread.BeginInvokeOnMainThread(() =>
                 {
-                    // Reemplazamos la página de carga con la página final (AppShell o LoginPage).
-                    Application.Current.MainPage = t.Result;
+                    window.Page = t.Result;
                 });
-            }, TaskScheduler.Default); // Ejecutar la continuación en un hilo de fondo
+            });
 
-            // 5. Devolver la ventana (que contiene la página de carga temporal).
             return window;
         }
 
-
-
-        // Este método asíncrono determina qué página cargar y la devuelve.
         private async Task<Page> InitializeApp()
         {
-            //Verificación de usuario Logueado
+            // Como la clase es estática, la llamas directamente por su nombre:
             bool isLoggedIn = await AuthService.IsLoggedInAsync();
 
-            if (isLoggedIn)
+            var shell = new AppShell();
+
+            if (!isLoggedIn)
             {
-                // Sesión activa: Cargar el Shell/Page (interfaz completa).
-                return  new NavigationPage(new MenuPrincipal());
-                }
-                else
+                // Si no hay sesión, mandamos a la vista pública de registro
+                await MainThread.InvokeOnMainThreadAsync(async () =>
                 {
-                    // Sesión inactiva: Cargar la página de Login.
-                    return new NavigationPage(new MainPage());
-                }
+                    await shell.GoToAsync("///MainPage");
+                });
             }
 
+            return shell;
         }
     }
+}
 

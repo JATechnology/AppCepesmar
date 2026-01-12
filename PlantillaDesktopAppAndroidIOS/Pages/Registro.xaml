@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PlantillaDesktopAppAndroidIOS.Pages.Registro"
+             Shell.BackButtonBehavior="{BackButtonBehavior IsVisible=False, IsEnabled=False}"
+             Title="Registro"
+               Shell.NavBarIsVisible="False"
+            Shell.FlyoutBehavior="Disabled">
+
+    <Grid RowDefinitions="*, Auto" Padding="30">
+
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Spacing="20" HorizontalOptions="Center">
+
+
+                <Image Source="logocepesmar.png"  MaximumHeightRequest="200" MaximumWidthRequest="300"/>
+
+            
+            <Label Text="Proporcionanos tu Ubicación" FontSize="28" FontAttributes="Bold" HorizontalOptions="Center" TextColor="#333" />
+
+
+            <VerticalStackLayout Grid.Row="5" >
+                <Image Source="ubicacion.png" 
+            Aspect="AspectFill"
+             HeightRequest="100"
+             WidthRequest="80"/>
+
+
+
+
+
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Row="6" Spacing="4">
+                <Label Text="Cepesmar APP recopila datos de ubicación para mostrar sucursales, menús y funciones en tu región o país, incluso cuando la aplicación estacerrada o no está en uso."
+             HorizontalOptions="Center"/>
+
+
+                <Button Grid.Row="7"
+      Text="Permitir"
+      Clicked="AllowUbicationcita"
+      BackgroundColor="{StaticResource Cepesblue}"/>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+
+        </ScrollView>
+        <VerticalStackLayout Grid.Row="1" Spacing="15" Margin="0,10,0,0">
+            <Label Text="Aviso de privacidad." 
+                   TextColor="#4A90E2" 
+                   TextDecorations="Underline" 
+                   HorizontalOptions="Center">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnAvisoTapped" />
+                </Label.GestureRecognizers>
+            </Label>
+
+            <VerticalStackLayout Spacing="5">
+                <ProgressBar Progress="0.1" 
+                             ProgressColor="#79A6D2" 
+                             HeightRequest="10" 
+                             HorizontalOptions="Fill" />
+                <Label Text="Progreso de registro" 
+                       FontSize="12" 
+                       HorizontalOptions="Center" 
+                       TextColor="#666" />
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+
+    </Grid>
+</ContentPage>

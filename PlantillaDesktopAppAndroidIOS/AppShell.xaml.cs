@@ -1,4 +1,5 @@
-﻿using PlantillaDesktopAppAndroidIOS.Pages;
+﻿using PlantillaDesktopAppAndroidIOS.Interfaces;
+using PlantillaDesktopAppAndroidIOS.Pages;
 using PlantillaDesktopAppAndroidIOS.Pages.Funcionalidad;
 
 namespace PlantillaDesktopAppAndroidIOS
@@ -9,13 +10,52 @@ namespace PlantillaDesktopAppAndroidIOS
         {
             InitializeComponent();
 
+
+
             // 💡 VERIFICAR: Asegúrate de que "subAcciones" sea la clave y que SubAcciones sea el Tipo.
             Routing.RegisterRoute(
              "subAcciones",
              typeof(Pages.Funcionalidad.SubAcciones)
          );
+            // 💡 VERIFICAR: Asegúrate de que "subAcciones" sea la clave y que SubAcciones sea el Tipo.
+            Routing.RegisterRoute(
+             "MenuPrincipal",
+             typeof(Pages.MenuPrincipal)
+         );
 
+       
+            
 
         }
+
+        protected override void OnNavigating(ShellNavigatingEventArgs args)
+        {
+            base.OnNavigating(args);
+
+            // Si el usuario intenta ir atrás (Pop)
+            if (args.Source == ShellNavigationSource.Pop)
+            {
+                // EL FILTRO: ¿La página actual es una vista pública?
+                if (Shell.Current.CurrentPage is IPublicPage)
+                {
+                    // Cancelamos la navegación automática para que no se cierre la app
+                    args.Cancel();
+
+                    // Lanzamos la alerta de forma segura
+                    Dispatcher.Dispatch(async () =>
+                    {
+                        bool answer = await DisplayAlert("Confirmación", "¿Deseas regresar al inicio?", "Sí", "No");
+                        if (answer)
+                        {
+                            // Regresamos al login de forma absoluta
+                            await Shell.Current.GoToAsync("//MainPage");
+                        }
+                    });
+                }
+                // Si no es IPublicPage, el código no hace nada y el botón atrás funciona normal
+            }
+        }
     }
-}
+
+    }
+

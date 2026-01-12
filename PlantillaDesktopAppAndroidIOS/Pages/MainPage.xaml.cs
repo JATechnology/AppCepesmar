@@ -1,11 +1,11 @@
-﻿using PlantillaDesktopAppAndroidIOS.Classes;
+﻿using Microsoft.Maui.Controls;
+using PlantillaDesktopAppAndroidIOS.Classes;
 using PlantillaDesktopAppAndroidIOS.Data;
-using System;
 using System.Text;
 using System.Text.Json;
 
 
-namespace PlantillaDesktopAppAndroidIOS
+namespace PlantillaDesktopAppAndroidIOS.Pages
 {
     public partial class MainPage : ContentPage
     {
@@ -13,7 +13,7 @@ namespace PlantillaDesktopAppAndroidIOS
         public MainPage()
         {
             InitializeComponent();
-        
+
             Title = "";
         }
 
@@ -52,8 +52,14 @@ namespace PlantillaDesktopAppAndroidIOS
 
                 // 2. Navegar a la interfaz principal (AppShell)
 
-                MainThread.BeginInvokeOnMainThread(() => Application.Current.MainPage = new AppShell());
-            }
+          
+                    MainThread.BeginInvokeOnMainThread(async () =>
+                    {
+                        // Esperamos un momento a que el Shell esté listo en pantalla
+                        await Task.Delay(100);
+                        await Shell.Current.GoToAsync("MenuPrincipal");
+                    });
+                }
             else
             {
                 await DisplayAlertAsync("Error", "Credenciales inválidas.", "OK");
@@ -69,10 +75,42 @@ namespace PlantillaDesktopAppAndroidIOS
 
         }
 
-        private void OnForgotPasswordTapped(object sender, TappedEventArgs e)
+        private async void OnForgotPasswordTapped(object sender, TappedEventArgs e)
         {
             DisplayAlertAsync( "Recuperar Contraseña", "Se ha iniciado el proceso de recuperación de contraseña.", "OK");
             // Aquí deberías implementar la lógica para la recuperación de contraseña.
+
+
+            MainThread.BeginInvokeOnMainThread(() => Application.Current.MainPage = new Restore());
+
+            MainThread.BeginInvokeOnMainThread(async () =>
+            {
+                // Esperamos un momento a que el Shell esté listo en pantalla
+                await Task.Delay(100);
+                await Shell.Current.GoToAsync("//SingUp");
+            });
+
         }
+
+
+
+        private async void ButtonRegistrarme_Clicked(object sender, EventArgs e)
+        {
+    
+            DisplayAlertAsync( "Proporcionanos tu ubicación", "Para seguir el proceso de registro sera necesario proporcionar tu ubicación", "OK");
+            // Aquí deberías implementar la lógica para la recuperación de contraseña.
+
+            
+            MainThread.BeginInvokeOnMainThread(async () => 
+        {
+            // Esperamos un momento a que el Shell esté listo en pantalla
+            await Task.Delay(100); 
+            await Shell.Current.GoToAsync("//Ubicacion"); 
+        });
+            // MainThread.BeginInvokeOnMainThread(() => Application.Current.MainPage = new Registro());
+
+        }
+
+      
     }
 }

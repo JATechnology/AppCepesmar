@@ -28,5 +28,9 @@
 	</array>
 	<key>XSAppIconAssets</key>
 	<string>Assets.xcassets/appicon.appiconset</string>
+	
+	
+	<key>NSLocationWhenInUseUsageDescription</key>
+<string>Cepesmar APP recopila datos de ubicación para mostrar sucursales, menús y funciones en tu región o país, incluso cuando la aplicación esta cerrada o no está en uso.</string>
 </dict>
 </plist>

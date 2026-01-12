@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PlantillaDesktopAppAndroidIOS.Pages.AccionesSignUp.VerificationPage"
+             Title="VerificationPage"
+                                                     Shell.NavBarIsVisible="False"
+Shell.FlyoutBehavior="Disabled">
+    <VerticalStackLayout Padding="30" Spacing="20" VerticalOptions="Center">
+
+        <Label Text="REGISTRO" 
+               FontSize="24" 
+               FontAttributes="Bold" 
+               HorizontalOptions="Center" />
+
+        <Label Text="Confirmación de registro" 
+               FontSize="18" 
+               FontAttributes="Bold"
+               HorizontalOptions="Center" />
+
+        <Label Text="En breve recibirás un correo electrónico a la dirección exmaple.mail@mail.com con tu código de confirmación para comenzar." 
+               FontSize="14" 
+               HorizontalTextAlignment="Center" 
+               TextColor="Gray" />
+
+        <VerticalStackLayout Spacing="5">
+            <Label Text="Código de validación" FontAttributes="Bold" />
+            <Entry x:Name="EntryCode" 
+                   Placeholder="000000" 
+                   Keyboard="Numeric" 
+                   MaxLength="6"
+                   HorizontalTextAlignment="Center"
+                   FontSize="20"
+                   HeightRequest="50"/>
+
+            <Label x:Name="LblError" 
+                   Text="El código es erróneo, por favor verifica." 
+                   TextColor="Red" 
+                   FontSize="12" 
+                   IsVisible="False" 
+                   HorizontalOptions="Center" />
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Spacing="5" HorizontalOptions="Center">
+            <Label x:Name="LblTimer" 
+                   Text="Podrás solicitar un nuevo código en 30s" 
+                   FontSize="12" 
+                   TextColor="Gray" />
+
+            <Label x:Name="BtnResend" 
+                   Text="No recibí mi código. ¿Enviar uno nuevo?" 
+                   TextColor="#79A6D2" 
+                   TextDecorations="Underline" 
+                   FontSize="13"
+                   InputTransparent="True" 
+                   Opacity="0.5">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnResendCodeTapped" />
+                </Label.GestureRecognizers>
+            </Label>
+        </VerticalStackLayout>
+
+        <Button Text="Validar Código" 
+                Clicked="OnValidateClicked"
+                BackgroundColor="#79A6D2" 
+                TextColor="White" 
+                CornerRadius="25"
+                HeightRequest="50"
+                Margin="0,20" />
+
+    </VerticalStackLayout>
+</ContentPage>

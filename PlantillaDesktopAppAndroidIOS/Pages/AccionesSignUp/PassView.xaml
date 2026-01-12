@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PlantillaDesktopAppAndroidIOS.Pages.AccionesSignUp.PassView"
+             Title="PassView"
+                           Shell.NavBarIsVisible="False"
+Shell.FlyoutBehavior="Disabled">
+    <Grid RowDefinitions="*, Auto" Padding="30">
+        <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="20">
+
+            <Label Text="REGISTRO" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center" />
+            <Label Text="Mantén tu cuenta segura y elige una contraseña que te sea fácil de recordar, la cúal debera iniciar con una letra mayúcula, un número/s y terminar con un carácter especial. " 
+                   FontSize="14" HorizontalTextAlignment="Center" TextColor="Gray" />
+
+            <VerticalStackLayout Spacing="5">
+                <Label Text="Nueva Contraseña" FontAttributes="Bold" />
+                <Grid ColumnDefinitions="*, Auto">
+                    <Entry x:Name="EntryPass" 
+                           IsPassword="True" 
+                           Placeholder="Mínimo 8 caracteres"
+                           TextChanged="OnPassTextChanged"
+                           Grid.ColumnSpan="2"
+                          />
+
+                    <ImageButton x:Name="BtnTogglePass"
+                                 Source="eye_closed.svg"
+                                Grid.Column="1"
+                 HeightRequest="32" 
+                 WidthRequest="32"
+                 Padding="6"
+                 BackgroundColor="Transparent"
+                 Margin="0,0,8,0"
+                 VerticalOptions="Center"
+                 HorizontalOptions="End"
+                                 Clicked="OnTogglePassClicked" />
+                </Grid>
+
+                <ProgressBar x:Name="StrengthBar" Progress="0" ProgressColor="Red" HeightRequest="6" Margin="0,5,0,0" />
+                <Label x:Name="LblStrength" Text="Contraseña débil" FontSize="11" HorizontalOptions="End" TextColor="Gray" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="5" Margin="5,0">
+                <HorizontalStackLayout Spacing="10">
+                    <Label x:Name="CheckLength" Text="✕" TextColor="Red" />
+                    <Label Text="Mínimo 8 caracteres" FontSize="12" />
+                </HorizontalStackLayout>
+                <HorizontalStackLayout Spacing="10">
+                    <Label x:Name="CheckUpper" Text="✕" TextColor="Red" />
+                    <Label Text="Una mayúscula y un número" FontSize="12" />
+                </HorizontalStackLayout>
+                <HorizontalStackLayout Spacing="10">
+                    <Label x:Name="CheckSpecial" Text="✕" TextColor="Red" />
+                    <Label Text="Un carácter especial (!@#$%^*)" FontSize="12" />
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="5">
+                <Label Text="Confirmar Contraseña" FontAttributes="Bold" />
+                <Grid ColumnDefinitions="*, Auto">
+                    <Entry x:Name="EntryConfirmPass" 
+                           IsPassword="True" 
+                           Placeholder="Repite tu contraseña"
+                           TextChanged="OnConfirmTextChanged"
+                           Grid.ColumnSpan="2"
+                           />
+
+                    <ImageButton x:Name="BtnToggleConfirm"
+                                 Source="eye_closed.svg"
+                                Grid.Column="1"
+                 HeightRequest="32" 
+                 WidthRequest="32"
+                 Padding="6"
+                 BackgroundColor="Transparent"
+                 Margin="0,0,8,0"
+                 VerticalOptions="Center"
+                 HorizontalOptions="End"
+                                 Clicked="OnToggleConfirmClicked" />
+                </Grid>
+                <Label x:Name="LblMatchError" Text="Las contraseñas no coinciden" 
+                       TextColor="Red" FontSize="11" IsVisible="False" />
+            </VerticalStackLayout>
+
+            <Button x:Name="BtnFinalizar"
+                    Text="Siguiente Paso" 
+                    IsEnabled="False"
+                    BackgroundColor="Gray"
+                    TextColor="White"
+                    CornerRadius="10"
+                    HeightRequest="50"
+                    Clicked="OnFinalizarClicked"
+                    Margin="0,20" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+    <VerticalStackLayout Grid.Row="1" Spacing="15" Margin="0,10,0,0">
+        <Label Text="Aviso de privacidad." 
+            TextColor="#4A90E2" 
+            TextDecorations="Underline" 
+            HorizontalOptions="Center">
+            <Label.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnAvisoTapped" />
+            </Label.GestureRecognizers>
+        </Label>
+
+        <VerticalStackLayout Spacing="5">
+            <ProgressBar Progress="0.6" 
+                      ProgressColor="#79A6D2" 
+                      HeightRequest="10" 
+                      HorizontalOptions="Fill" />
+            <Label Text="Progreso de registro" 
+                FontSize="12" 
+                HorizontalOptions="Center" 
+                TextColor="#666" />
+        </VerticalStackLayout>
+    </VerticalStackLayout>
+    </Grid>
+</ContentPage>

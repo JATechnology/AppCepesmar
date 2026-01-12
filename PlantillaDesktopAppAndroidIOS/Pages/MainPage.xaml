@@ -1,28 +1,48 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="PlantillaDesktopAppAndroidIOS.MainPage"
+             x:Class="PlantillaDesktopAppAndroidIOS.Pages.MainPage"
             xmlns:pages="clr-namespace:PlantillaDesktopAppAndroidIOS.Pages"
              Title="{Binding Title}"
+             Shell.NavBarIsVisible="False"
+            Shell.FlyoutBehavior="Disabled"
              BackgroundColor="White">
-
-    <Grid RowDefinitions="Auto, Auto, Auto, *"
-          Padding="30"
+    
+    <ScrollView Margin="0">
+        <Grid RowDefinitions="Auto, Auto, Auto, Auto, Auto, *"
+          Padding="15"
           RowSpacing="15">
 
+            <VerticalStackLayout Grid.Row="1" Spacing="2">
+                <Image Source="logocepesmar.png"  
+                    />
+
+                </VerticalStackLayout>
+
+            <!--     <VerticalStackLayout Grid.Row="2" Spacing="2">
+                <Image Source="user.png"
+                              Aspect="AspectFill"
+HeightRequest="80"
+WidthRequest="30"/>
+
+            </VerticalStackLayout>
+
+               
+
+      
         <Label Grid.Row="0"
                Text="Bienvenido"
                FontSize="30"
                FontAttributes="Bold"
                TextColor="{StaticResource Black}"
                HorizontalOptions="Center"
-               Margin="0, 20, 0, 10" />
+               Margin="0, 20, 0, 10" />-->
 
-        <VerticalStackLayout Grid.Row="1" Spacing="5">
-            <Label Text="Nombre de Usuario:"
+            <VerticalStackLayout Grid.Row="3" Spacing="5">
+            <Label Text="E-mail:"
                    FontSize="16"
-                   TextColor="Black"/>
-            <Entry Placeholder="Introduce tu nombre de usuario"
+                   TextColor="Black" HorizontalOptions="Center"/>
+            <Entry Placeholder="Introduce tu e-mail"
                    x:Name="UsernameEntry"
                    Keyboard="Email"
                    ClearButtonVisibility="WhileEditing"
@@ -30,10 +50,10 @@
                    />
         </VerticalStackLayout>
 
-        <VerticalStackLayout Grid.Row="2" Spacing="5">
+        <VerticalStackLayout Grid.Row="4" Spacing="5">
             <Label Text="Contraseña:"
                    FontSize="16"
-                   TextColor="Black"/>
+                   TextColor="Black" HorizontalOptions="Center" />
             
             <Entry Placeholder="Introduce tu contraseña"
                    IsPassword="True"
@@ -43,24 +63,31 @@
             
             <Label Text="¿Olvidaste tu contraseña?"
                    TextColor="Black"
-                   HorizontalOptions="End"
-                   TextDecorations="Underline">
+                   HorizontalOptions="Center"
+                   TextDecorations="Underline" >
                 
                 <Label.GestureRecognizers>
-                    <TapGestureRecognizer Tapped="OnForgotPasswordTapped" />
+                        <TapGestureRecognizer Tapped="OnForgotPasswordTapped" />
                 </Label.GestureRecognizers>
             </Label>
 
         </VerticalStackLayout>
 
-        <VerticalStackLayout Grid.Row="3" Spacing="5">
+        <VerticalStackLayout Grid.Row="5" Spacing="5">
         <Label  x:Name="LErrorUS"/>
-        <Button Grid.Row="3"
-                Text="INICIAR SESIÓN"
+            
+        <Button Grid.Row="6"
+                Text="Acceder"
                 Clicked="ButtonLogin_Clicked"
-                BackgroundColor="{StaticResource Red}"
-                />
-        </VerticalStackLayout>
+                BackgroundColor="{StaticResource Cepesblue}"/>
+
+         <Button Grid.Row="7"
+         Text="Registrame"
+         Clicked="ButtonRegistrarme_Clicked"
+         BackgroundColor="{StaticResource Cepesblue}" />
+            
+            </VerticalStackLayout>
 
     </Grid>
+        </ScrollView>
 </ContentPage>

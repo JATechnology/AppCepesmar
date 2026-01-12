@@ -3,16 +3,56 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:pages="clr-namespace:PlantillaDesktopAppAndroidIOS.Pages"
+    xmlns:subvista="clr-namespace:PlantillaDesktopAppAndroidIOS.Pages.AccionesSignUp"
     x:Class="PlantillaDesktopAppAndroidIOS.AppShell"
     Title="PlantillaDesktopAppAndroidIOS">
 
 
+
     <ShellContent
-        Title="Inicio"
+        Title="Principal"
+        ContentTemplate="{DataTemplate pages:MainPage}"
+        Route="MainPage" />
+
+    <ShellContent
+        Title="Registro"
         Icon="home_icon.png"
-        ContentTemplate="{DataTemplate pages:MenuPrincipal}"
-        Route="MenuPrincipal" />
+        ContentTemplate="{DataTemplate pages:Registro }"
+        Route="Ubicacion" />
 
 
+    <ShellContent
+    Title="formulario"
+    Icon="home_icon.png"
+    ContentTemplate="{DataTemplate subvista:SingUp }"
+    Route="SingUp" />
+
+
+    <ShellContent
+ Title="Cumple"
+ Icon="home_icon.png"
+ ContentTemplate="{DataTemplate subvista:BirthdayView }"
+ Route="Cumplevista" />
+
+
+    <ShellContent
+ Title="Passvista"
+ Icon="home_icon.png"
+ ContentTemplate="{DataTemplate subvista:PassView }"
+ Route="Passvista" />
+
+    <ShellContent
+ Title="TermsPagina"
+ Icon="home_icon.png"
+ ContentTemplate="{DataTemplate subvista:TermsPage }"
+ Route="TermsPagina" />
+    
+    
+    
+    <ShellContent
+ Title="VersPagina"
+ Icon="home_icon.png"
+ ContentTemplate="{DataTemplate subvista:VerificationPage }"
+ Route="VersPagina" />
 
 </Shell>

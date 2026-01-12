@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PlantillaDesktopAppAndroidIOS.Pages.AccionesSignUp.SingUp"
+             Title="Registrarse"
+               Shell.NavBarIsVisible="False"
+ Shell.FlyoutBehavior="Disabled">
+    <Grid RowDefinitions="*, Auto" Padding="30">
+
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Spacing="20" HorizontalOptions="Center">
+
+
+                <Image Source="logocepesmar.png"  MaximumHeightRequest="200" MaximumWidthRequest="300"/>
+
+                <Label Text="LLena los datos solicitados." FontSize="28" FontAttributes="Bold" HorizontalOptions="Center" TextColor="#333" />
+                <Label Text="Crear Cuenta" FontSize="18" FontAttributes="Bold" HorizontalOptions="Center" TextColor="#333" />
+
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="Nombre" FontAttributes="Bold" />
+                    <Entry x:Name="EntryNombre" Placeholder="Tu nombre" Keyboard="Text" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="Apellidos" FontAttributes="Bold" />
+                    <Entry x:Name="EntryApellidos" Placeholder="Tus apellidos" Keyboard="Text" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="Correo Electrónico" FontAttributes="Bold" />
+                    <Entry x:Name="EntryEmail" Placeholder="ejemplo@correo.com" Keyboard="Email" />
+                    <Label x:Name="LabelErrorEmail" Text="Formato de email inválido" TextColor="Red" FontSize="12" IsVisible="False" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="Teléfono" FontAttributes="Bold" />
+                    <Entry x:Name="EntryTelefono" Placeholder="1234567890" Keyboard="Numeric" MaxLength="10" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="Código de Promoción" FontAttributes="Bold" />
+                    <Entry x:Name="EntryPromo" Placeholder="Opcional" Keyboard="Text" CharacterSpacing="2" />
+                </VerticalStackLayout>
+
+                <Button Text="Continuar Registro" 
+                        Clicked="OnConfirmarClicked"
+                        Margin="0,20,0,0"
+                        BackgroundColor="#512BD4"
+                        TextColor="White"
+                        CornerRadius="10" />
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <VerticalStackLayout Grid.Row="1" Spacing="15" Margin="0,10,0,0">
+            <Label Text="Aviso de privacidad." 
+                   TextColor="#4A90E2" 
+                   TextDecorations="Underline" 
+                   HorizontalOptions="Center">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnAvisoTapped" />
+                </Label.GestureRecognizers>
+            </Label>
+
+            <VerticalStackLayout Spacing="5">
+                <ProgressBar Progress="0.2" 
+                             ProgressColor="#79A6D2" 
+                             HeightRequest="10" 
+                             HorizontalOptions="Fill" />
+                <Label Text="Progreso de registro" 
+                       FontSize="12" 
+                       HorizontalOptions="Center" 
+                       TextColor="#666" />
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+
+    </Grid>
+</ContentPage>

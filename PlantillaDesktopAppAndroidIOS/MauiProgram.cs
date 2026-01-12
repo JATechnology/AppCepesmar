@@ -49,7 +49,15 @@ namespace PlantillaDesktopAppAndroidIOS
         });
 
             // Asegúrate de registrar también tus ViewModels:
-             builder.Services.AddTransient<MainPage>();
+             builder.Services.AddTransient<Pages.MainPage>();
+             builder.Services.AddTransient<Pages.MenuPrincipal>();
+             builder.Services.AddTransient<Pages.Registro>();
+             builder.Services.AddTransient<Pages.Restore>();
+             builder.Services.AddTransient<Pages.AccionesSignUp.BirthdayView>();
+             builder.Services.AddTransient<Pages.AccionesSignUp.PassView>();
+             builder.Services.AddTransient<Pages.AccionesSignUp.SingUp>();
+             builder.Services.AddTransient<Pages.AccionesSignUp.TermsPage>();
+             builder.Services.AddTransient<Pages.Funcionalidad.SubAcciones>();
 
 
 
