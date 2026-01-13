@@ -44,6 +44,7 @@ public partial class TermsPage : ContentPage
 
             // Navegación final al AppShell principal
             await Shell.Current.GoToAsync("//VersPagina");
+            
         }
         else
         {

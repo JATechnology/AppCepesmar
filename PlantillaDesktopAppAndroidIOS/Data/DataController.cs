@@ -17,5 +17,7 @@ namespace PlantillaDesktopAppAndroidIOS.Data
             public string Token { get; set; } // Clave para futuras llamadas API
             public string Mensaje { get; set; } // Mensaje de éxito o error
         }
+
+      
     }
 }

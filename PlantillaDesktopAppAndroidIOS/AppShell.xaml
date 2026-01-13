@@ -4,6 +4,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:pages="clr-namespace:PlantillaDesktopAppAndroidIOS.Pages"
     xmlns:subvista="clr-namespace:PlantillaDesktopAppAndroidIOS.Pages.AccionesSignUp"
+    xmlns:restorevista="clr-namespace:PlantillaDesktopAppAndroidIOS.Pages.AccionesResto"
     x:Class="PlantillaDesktopAppAndroidIOS.AppShell"
     Title="PlantillaDesktopAppAndroidIOS">
 
@@ -14,6 +15,9 @@
         ContentTemplate="{DataTemplate pages:MainPage}"
         Route="MainPage" />
 
+
+
+    <!--Navegacion a la pagina de registro-->
     <ShellContent
         Title="Registro"
         Icon="home_icon.png"
@@ -46,19 +50,36 @@
  Icon="home_icon.png"
  ContentTemplate="{DataTemplate subvista:TermsPage }"
  Route="TermsPagina" />
-    
-    
-    
+
+
+
     <ShellContent
  Title="VersPagina"
  Icon="home_icon.png"
  ContentTemplate="{DataTemplate subvista:VerificationPage }"
  Route="VersPagina" />
-    
+
     <ShellContent
  Title="RegistrationSuccessPagina"
  Icon="home_icon.png"
  ContentTemplate="{DataTemplate subvista:RegistrationSuccessPage }"
  Route="RegistrationSuccessPagina" />
+
+
+    <!--Navegacion a la pagina de restore pass-->
+    <ShellContent
+    Title="Recupera"
+    ContentTemplate="{DataTemplate pages:Restore}"
+    Route="Recupera" />
+    
+    <ShellContent
+    Title="ResetPasswordPagina"
+    ContentTemplate="{DataTemplate restorevista:ResetPasswordPage}"
+    Route="ResetPasswordPagina" />
+    
+    <ShellContent
+    Title="SuccessPagina"
+    ContentTemplate="{DataTemplate restorevista:SuccessPage}"
+    Route="SuccessPagina" />
 
 </Shell>

@@ -2,6 +2,89 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="PlantillaDesktopAppAndroidIOS.Pages.Restore"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              Title="Restore">
-  
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <toolkit:InvertedBoolConverter x:Key="InvertedBoolConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+    
+    <Grid RowDefinitions="*, Auto" Padding="30">
+        <ScrollView>
+            <VerticalStackLayout Padding="30" Spacing="25" VerticalOptions="Center">
+
+                <Image Source="logocepesmar.png" />
+
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Cambiar contraseña" 
+                   FontSize="26" 
+                   FontAttributes="Bold" 
+                   HorizontalOptions="Center" 
+                   TextColor="#333" />
+
+                    <Label Text="Te enviaremos un código para cambiar tu contraseña" 
+                   FontSize="14" 
+                   TextColor="Gray" 
+                   HorizontalTextAlignment="Center" 
+                   HorizontalOptions="Center" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="Correo electrónico" FontAttributes="Bold" Margin="5,0"/>
+                    <Frame Padding="0" HeightRequest="55" CornerRadius="10" BorderColor="#E0E0E0">
+                        <Entry x:Name="EntryEmail"
+                       Placeholder="ejemplo@correo.com"
+                       Keyboard="Email"
+                       VerticalOptions="Center"
+                       Margin="15,0">
+                            <Entry.Behaviors>
+                                <toolkit:EmailValidationBehavior 
+                            x:Name="EmailValidator"
+                            Flags="ValidateOnValueChanged" />
+                            </Entry.Behaviors>
+                        </Entry>
+                    </Frame>
+
+                    <Label Text="Formato de correo inválido" 
+                   TextColor="Red" 
+                   FontSize="12" 
+                   Margin="5,0"
+                   IsVisible="{Binding IsValid, Source={x:Reference EmailValidator}, Converter={toolkit:InvertedBoolConverter}}" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="12" Margin="0,10">
+                    <Button x:Name="BtnEnviar"
+                    Text="Enviar"
+                    HeightRequest="50"
+                    CornerRadius="25"
+                    BackgroundColor="#79A6D2"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    Clicked="OnEnviarClicked">
+                        <Button.Triggers>
+                            <DataTrigger TargetType="Button"
+                                 Binding="{Binding IsValid, Source={x:Reference EmailValidator}}"
+                                 Value="False">
+                                <Setter Property="IsEnabled" Value="False" />
+                                <Setter Property="Opacity" Value="0.5" />
+                            </DataTrigger>
+                        </Button.Triggers>
+                    </Button>
+
+                    <Button Text="Cancelar"
+                    BackgroundColor="Transparent"
+                    TextColor="#79A6D2"
+                    BorderColor="#79A6D2"
+                    BorderWidth="1"
+                    HeightRequest="50"
+                    CornerRadius="25"
+                    Clicked="OnCancelarClicked" />
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+    </Grid>
 </ContentPage>

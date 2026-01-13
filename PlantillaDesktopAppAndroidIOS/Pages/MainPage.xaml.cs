@@ -81,13 +81,13 @@ namespace PlantillaDesktopAppAndroidIOS.Pages
             // Aquí deberías implementar la lógica para la recuperación de contraseña.
 
 
-            MainThread.BeginInvokeOnMainThread(() => Application.Current.MainPage = new Restore());
+           // MainThread.BeginInvokeOnMainThread(() => Application.Current.MainPage = new Restore());
 
             MainThread.BeginInvokeOnMainThread(async () =>
             {
                 // Esperamos un momento a que el Shell esté listo en pantalla
                 await Task.Delay(100);
-                await Shell.Current.GoToAsync("//SingUp");
+                await Shell.Current.GoToAsync("//Recupera");
             });
 
         }

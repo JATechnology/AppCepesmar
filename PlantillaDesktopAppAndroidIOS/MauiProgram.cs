@@ -2,7 +2,8 @@
 using PlantillaDesktopAppAndroidIOS.Service;
 using Microsoft.Extensions.DependencyInjection; // Define IServiceCollection
 using System.Net.Http;                         // Define AddHttpClient (extensión)
-using System.Diagnostics; // Necesario para Debugger.IsAttached
+using System.Diagnostics;
+using CommunityToolkit.Maui; // Necesario para Debugger.IsAttached
 // ... otros usings ...
 
 namespace PlantillaDesktopAppAndroidIOS
@@ -14,6 +15,7 @@ namespace PlantillaDesktopAppAndroidIOS
             var builder = MauiApp.CreateBuilder();
             builder
                 .UseMauiApp<App>()
+                .UseMauiCommunityToolkit()
                 .ConfigureFonts(fonts =>
                 {
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
