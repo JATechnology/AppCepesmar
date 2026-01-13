@@ -104,7 +104,7 @@ public partial class PassView : ContentPage, IPublicPage
     private async void OnFinalizarClicked(object sender, EventArgs e)
     {
 
-        await DisplayAlert("Éxito", "Tu cuenta ha sido protegida correctamente.", "Finalizar");
+        await DisplayAlert("Super", "Has creado tu contraseña correctamente.", "Siguiente");
         await Shell.Current.GoToAsync("//TermsPagina");
     }
 }

@@ -54,5 +54,11 @@
  Icon="home_icon.png"
  ContentTemplate="{DataTemplate subvista:VerificationPage }"
  Route="VersPagina" />
+    
+    <ShellContent
+ Title="RegistrationSuccessPagina"
+ Icon="home_icon.png"
+ ContentTemplate="{DataTemplate subvista:RegistrationSuccessPage }"
+ Route="RegistrationSuccessPagina" />
 
 </Shell>

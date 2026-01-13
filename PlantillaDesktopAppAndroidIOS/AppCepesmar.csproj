@@ -107,6 +107,9 @@
 	  <MauiXaml Update="Pages\AccionesSignUp\PassView.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
+	  <MauiXaml Update="Pages\AccionesSignUp\RegistrationSuccessPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="Pages\AccionesSignUp\SingUp.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>

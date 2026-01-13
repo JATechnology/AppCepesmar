@@ -57,6 +57,9 @@ namespace PlantillaDesktopAppAndroidIOS
              builder.Services.AddTransient<Pages.AccionesSignUp.PassView>();
              builder.Services.AddTransient<Pages.AccionesSignUp.SingUp>();
              builder.Services.AddTransient<Pages.AccionesSignUp.TermsPage>();
+             builder.Services.AddTransient<Pages.AccionesSignUp.VerificationPage>();
+             builder.Services.AddTransient<Pages.AccionesSignUp.RegistrationSuccessPage>();
+
              builder.Services.AddTransient<Pages.Funcionalidad.SubAcciones>();
 
 

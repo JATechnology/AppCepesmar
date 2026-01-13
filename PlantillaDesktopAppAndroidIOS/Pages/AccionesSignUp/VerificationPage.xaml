@@ -5,19 +5,21 @@
              Title="VerificationPage"
                                                      Shell.NavBarIsVisible="False"
 Shell.FlyoutBehavior="Disabled">
-    <VerticalStackLayout Padding="30" Spacing="20" VerticalOptions="Center">
+    <Grid RowDefinitions="*, Auto" Padding="30">
+        <ScrollView>
+            <VerticalStackLayout Padding="30" Spacing="20">
 
-        <Label Text="REGISTRO" 
-               FontSize="24" 
-               FontAttributes="Bold" 
-               HorizontalOptions="Center" />
+                <Image Source="logocepesmar.png"  MaximumHeightRequest="200" MaximumWidthRequest="300"/>
+
+
+        <Label Text="Estamos por terminar, solo valida tu correo electrónico para terminar." FontSize="28" FontAttributes="Bold" HorizontalOptions="Center" TextColor="#333" />
 
         <Label Text="Confirmación de registro" 
                FontSize="18" 
                FontAttributes="Bold"
                HorizontalOptions="Center" />
 
-        <Label Text="En breve recibirás un correo electrónico a la dirección exmaple.mail@mail.com con tu código de confirmación para comenzar." 
+        <Label Text="En breve recibirás un correo electrónico a tu correo electrónico con tu código de confirmación para comenzar." 
                FontSize="14" 
                HorizontalTextAlignment="Center" 
                TextColor="Gray" />
@@ -68,4 +70,21 @@ Shell.FlyoutBehavior="Disabled">
                 Margin="0,20" />
 
     </VerticalStackLayout>
+        </ScrollView>
+        <VerticalStackLayout Grid.Row="1" Spacing="15" Margin="0,10,0,0">
+         
+            <VerticalStackLayout Spacing="5">
+                <ProgressBar Progress="0.9" 
+                    ProgressColor="#79A6D2" 
+                    HeightRequest="10" 
+                    HorizontalOptions="Fill" />
+                <Label Text="Progreso de registro" 
+              FontSize="12" 
+              HorizontalOptions="Center" 
+              TextColor="#666" />
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+
+
+    </Grid>
 </ContentPage>

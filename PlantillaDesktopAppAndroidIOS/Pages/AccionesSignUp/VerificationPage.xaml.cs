@@ -49,10 +49,11 @@ public partial class VerificationPage : ContentPage, IPublicPage
         if (code == "123456")
         {
             LblError.IsVisible = false;
-            await DisplayAlert("Éxito", "Código validado correctamente.", "Continuar");
+            await DisplayAlert("¡Bienvenido!", "Código se ha validado correctamente. Ahora podras ingresar.", "Finalizar");
 
             // Navegar a la pantalla final de éxito o al Home
-            Application.Current.MainPage = new AppShell();
+            await Shell.Current.GoToAsync("//RegistrationSuccessPagina");
+            
         }
         else
         {

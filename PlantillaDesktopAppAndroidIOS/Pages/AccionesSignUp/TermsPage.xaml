@@ -15,7 +15,7 @@ Shell.FlyoutBehavior="Disabled">
                        FontAttributes="Bold" 
                        HorizontalOptions="Center" />
 
-                <Label Text="Ya para comenzar, confirma si estas de acuerdo con nuestros Términos y Condiciones." 
+                <Label Text="Para continuar es necesario confirmar si estas de acuerdo con nuestros Términos y Condiciones." 
                        FontSize="16" 
                        HorizontalTextAlignment="Center" 
                        TextColor="#333" />
