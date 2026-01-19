@@ -12,35 +12,42 @@ public partial class TermsPage : ContentPage
     {
         ValidarFormulario();
     }
-
+    // Lógica para habilitar o deshabilitar el botón Aceptar
     private void ValidarFormulario()
     {
         // El botón solo se habilita si ambos están checked
         bool ambosAceptados = CheckTerms1.IsChecked && CheckTerms2.IsChecked;
 
+        // Actualizamos el estado del botón
         if (ambosAceptados)
         {
+            // Habilitar el botón
             BtnAceptar.IsEnabled = true;
+            // Cambiar color de fondo a azul
             BtnAceptar.BackgroundColor = Color.FromArgb("#79A6D2");
         }
         else
         {
+            // Deshabilitar el botón
             BtnAceptar.IsEnabled = false;
+            // Cambiar color de fondo a gris
             BtnAceptar.BackgroundColor = Colors.Gray;
         }
     }
-
+    // Evento al hacer clic en "Leer Términos y Condiciones"
     private async void OnLeerTerminosClicked(object sender, EventArgs e)
     {
         // Aquí podrías abrir un PDF o una URL
         await Launcher.Default.OpenAsync("https://tusitio.com/terminos");
     }
-
+    // Evento al hacer clic en el botón Aceptar
     private async void OnAceptarClicked(object sender, EventArgs e)
     {
+        // Verificamos nuevamente si ambos checkboxes están marcados
         if (CheckTerms1.IsChecked && CheckTerms2.IsChecked)
         {
-            await DisplayAlert("¡Atención!", "Has Aceptado los términos y condiciones.", "Siguiente");
+            // Mostrar alerta de confirmación
+            await DisplayAlertAsync("¡Atención!", "Has Aceptado los términos y condiciones.", "Siguiente");
 
             // Navegación final al AppShell principal
             await Shell.Current.GoToAsync("//VersPagina");
@@ -53,10 +60,13 @@ public partial class TermsPage : ContentPage
         }
     }
 
+    // Método para sacudir un elemento visual
     private async Task ShakeElement(VisualElement element)
     {
+        // Sacudir el elemento horizontalmente
         uint duration = 50;
         uint distance = 10;
+        // Realizamos varios movimientos para simular la sacudida
         await element.TranslateTo(-distance, 0, duration);
         await element.TranslateTo(distance, 0, duration);
         await element.TranslateTo(-distance, 0, duration);

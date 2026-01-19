@@ -18,12 +18,18 @@ public partial class MenuPrincipal : Menus.BaseMenu
     // Esta es la fuente de datos para el Carrusel
     // Colección observable que notifica a la UI cuando cambian los datos
     public ObservableCollection<BannerModel> MisBanners { get; set; } = new();
-    private System.Timers.Timer _timer;
-    private CategoriaService _categoria;
 
+    // Timer para el auto-scroll del carrusel
+    private System.Timers.Timer _timer;
+    // Servicio de categorías
+    private CategoriaService _categoria;
+    // Propiedad para controlar el estado de refresco
     private bool _isRefreshing;
+
+    // Propiedad pública para el estado de refresco
     public bool IsRefreshing
     {
+        // Getter y Setter
         get => _isRefreshing;
         set
         {
@@ -35,6 +41,7 @@ public partial class MenuPrincipal : Menus.BaseMenu
     // Servicios web de obtencion de imagenes
     readonly PressRepository service = new PressRepository();
 
+    // Constructor que recibe el servicio de categorías
     public MenuPrincipal(CategoriaService categoriaService)
     {
         InitializeComponent();
@@ -55,15 +62,21 @@ public partial class MenuPrincipal : Menus.BaseMenu
         // En iOS, 500ms es un tiempo más seguro para asegurar que el Layout terminó
         await Task.Delay(Microsoft.Maui.Devices.DeviceInfo.Platform == Microsoft.Maui.Devices.DevicePlatform.iOS ? 500 : 300);
 
+        // Iniciamos la carga de datos en segundo plano
         CargarDatosEnSegundoPlano();
+        // Iniciamos la auto-reproducción del carrusel
         IniciarAutoReproduccion();
 
+        // Cargamos las categorías y las imágenes para el menú principal
         var datos = await _categoria.GetMenuEstructuradoAsync();
+        // Asignamos la fuente de datos al CollectionView
         MiCollectionView.ItemsSource = datos;
     }
 
+    // Detener el timer cuando la página desaparece
     protected override void OnDisappearing()
     {
+        // Llamamos al método base
         base.OnDisappearing();
         // Detenemos el timer para liberar recursos
         if (_timer != null)
@@ -72,10 +85,12 @@ public partial class MenuPrincipal : Menus.BaseMenu
             _timer.Dispose();
             _timer = null;
         }
+        // Detenemos la auto-reproducción del carrusel
         DetenerAutoReproduccion();
     }
 
     /*-------------------------------------------------Inicio de zona de Banners-----------------------------------------------------------------------------*/
+    // Método para cargar datos en segundo plano
     private async void CargarDatosEnSegundoPlano()
     {
         try
@@ -94,6 +109,7 @@ public partial class MenuPrincipal : Menus.BaseMenu
             // 3. Regresar al hilo principal para actualizar la UI
             MainThread.BeginInvokeOnMainThread(async () =>
             {
+                // Verificamos que la lista no sea nula o vacía
                 if (listaBanners != null && listaBanners.Any())
                 {
                     // Asignamos la fuente de datos
@@ -106,10 +122,12 @@ public partial class MenuPrincipal : Menus.BaseMenu
 
             // Dentro de SincronizarTodoAsync, después del loop de guardado:
             BannerService.LimpiarCache();
+            // 4. Enviar mensaje para refrescar banners en otras partes de la app
             WeakReferenceMessenger.Default.Send(new RefreshBannersMessage(true));
         }
         catch (Exception ex)
         {
+            // Manejo de errores (opcional)
             System.Diagnostics.Debug.WriteLine($"Error cargando banners: {ex.Message}");
         }
     }
@@ -120,28 +138,38 @@ public partial class MenuPrincipal : Menus.BaseMenu
         // Si ya existe un timer, lo limpiamos antes de crear uno nuevo
         DetenerAutoReproduccion();
 
+        // Creamos un nuevo timer
         _timer = new System.Timers.Timer(5000); // 5 segundos
+        // Evento que se dispara cada vez que el timer se activa
         _timer.Elapsed += (s, e) =>
         {
+            // Volvemos al hilo principal para actualizar la UI
             MainThread.BeginInvokeOnMainThread(() =>
             {
                 try
                 {
+                    // Verificamos que haya elementos en el carrusel
                     if (CarouselBannerse.ItemsSource is System.Collections.ICollection lista)
                     {
+                        // Calculamos el siguiente índice de forma circular
                         int siguienteIndex = (CarouselBannerse.Position + 1) % lista.Count;
+                        // Actualizamos la posición del carrusel
                         CarouselBannerse.Position = siguienteIndex;
                     }
                 }
                 catch (ObjectDisposedException) { /* Proteccion contra cierre de app */ }
             });
         };
+        // Configuramos el timer
         _timer.AutoReset = true;
+        // Habilitamos el timer
         _timer.Enabled = true;
     }
 
+    // Método para detener el movimiento automático
     private void DetenerAutoReproduccion()
     {
+        // Si el timer existe, lo detenemos y liberamos
         if (_timer != null)
         {
             _timer.Stop();
@@ -170,7 +198,8 @@ public partial class MenuPrincipal : Menus.BaseMenu
 
     private async Task CargarBanners()
     {
-        string tipo= "Banner";
+        // Tipo de imagen a cargar
+        string tipo = "Banner";
         try
         {
             // 1. Obtener datos de SQLite (creado en el paso anterior)
@@ -179,9 +208,12 @@ public partial class MenuPrincipal : Menus.BaseMenu
             // IMPORTANTE: Toda actualización de UI debe ir aquí
             MainThread.BeginInvokeOnMainThread(() =>
             {
+                // 2. Limpiamos la colección antes de agregar nuevos elementos
                 MisBanners.Clear();
+                // 3. Recorremos la lista y agregamos a la colección observable
                 foreach (var banner in lista)
                 {
+                    // Creamos una nueva instancia de BannerModel
                     var nuevoBanner = new BannerModel
                 {
                     // Copia los valores de una clase a la otra
@@ -189,19 +221,20 @@ public partial class MenuPrincipal : Menus.BaseMenu
                     DatosImagen = banner.Imagen, // Asegúrate que los nombres coincidan
                     RutaDestino = banner.DestinoImagen // O el campo que uses para el link
                 };
-
-                MisBanners.Add(nuevoBanner);
+                    // Agregamos el nuevo banner a la colección observable
+                    MisBanners.Add(nuevoBanner);
                 }
             });
         }
         catch (Exception ex)
         {
+            // Manejo de errores
             await DisplayAlertAsync("Error", "No se pudieron cargar los banners: " + ex.Message, "OK");
         }
     }
 
 
-
+    // Comando para refrescar los banners
     public ICommand RefreshCommand => new Command(async () =>
     {
         // 1. Empezamos a refrescar (el círculo aparece)
@@ -220,6 +253,7 @@ public partial class MenuPrincipal : Menus.BaseMenu
         }
     });
 
+    // Evento que se dispara al tocar un banner
     private async void OnBannerTapped(object sender, TappedEventArgs e)
     {
         // Obtenemos la ruta (ej: "PromocionesPage")

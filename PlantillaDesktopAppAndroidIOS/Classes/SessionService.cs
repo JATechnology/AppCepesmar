@@ -8,14 +8,14 @@ public static class AuthService
     private const string UserNameKey = "CurrentUserName";
 
     /// <summary>
-    /// Comprueba si hay una sesión activa verificando la existencia del token.
+    /// Se Comprueba si hay una sesión activa verificando la existencia del token.
     /// Es asíncrono y compatible con todas las plataformas.
     /// </summary>
     public static async Task<bool> IsLoggedInAsync()
     {
         try
         {
-            // SecureStorage.Default.GetAsync() utiliza las APIs nativas.
+            // SecureStorage.Default.GetAsync() utiliza las APIs nativas y el token para acceso.
             string token = await SecureStorage.Default.GetAsync(UserTokenKey);
             return !string.IsNullOrEmpty(token);
         }
@@ -35,6 +35,7 @@ public static class AuthService
     {
         try
         {
+            // Guardar los datos de forma segura
             await SecureStorage.Default.SetAsync(UserTokenKey, token);
             await SecureStorage.Default.SetAsync(UserIdKey, userId);
             await SecureStorage.Default.SetAsync(UserNameKey, userName);

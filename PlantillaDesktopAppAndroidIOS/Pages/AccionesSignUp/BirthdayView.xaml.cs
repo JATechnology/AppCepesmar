@@ -12,18 +12,24 @@ public partial class BirthdayView : ContentPage, IPublicPage
         PickerFecha.MaximumDate = DateTime.Now;
     }
 
+    // Evento al hacer clic en "Continuar"
     private async void OnContinuarClicked(object sender, EventArgs e)
     {
+        // Validar la edad
         DateTime fechaSeleccionada = (DateTime)PickerFecha.Date;
+        // Obtener la fecha actual
         DateTime hoy = DateTime.Today;
+        // Calcular la edad
         int edad = hoy.Year - fechaSeleccionada.Year;
 
         // Ajuste por si aún no ha pasado su cumpleaños este año
         if (fechaSeleccionada.Date > hoy.AddYears(-edad)) edad--;
 
+        // Verificar si es mayor de 18 años
         if (edad < 18)
         {
-            await DisplayAlert("Validación", "Debes ser mayor de 18 años para registrarte.", "Entendido");
+            // Mostrar mensaje de error
+            await DisplayAlertAsync("Validación", "Debes ser mayor de 18 años para registrarte.", "Entendido");
         }
         else
         {
@@ -34,15 +40,19 @@ public partial class BirthdayView : ContentPage, IPublicPage
 
     private async void OnSaltarClicked(object sender, EventArgs e)
     {
-        bool confirm = await DisplayAlert("Saltar", "¿Seguro que quieres saltar este paso? No recibirás regalos de cumpleaños.", "Sí, saltar", "No");
+        // Confirmar si el usuario quiere saltar este paso
+        bool confirm = await DisplayAlertAsync("Saltar", "¿Seguro que quieres saltar este paso? No recibirás regalos de cumpleaños.", "Sí, saltar", "No");
+        // Si confirma, navegar a la siguiente página
         if (confirm)
         {
+            // Lógica para saltar y continuar
             await Shell.Current.GoToAsync("//Passvista");
         }
     }
 
     private async void OnAvisoTapped(object sender, EventArgs e)
     {
-        await DisplayAlert("Privacidad", "Tus datos están protegidos por nuestra política de privacidad.", "Cerrar");
+        // Mostrar el aviso de privacidad
+        await DisplayAlertAsync("Privacidad", "Tus datos están protegidos por nuestra política de privacidad.", "Cerrar");
     }
 }

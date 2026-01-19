@@ -35,7 +35,8 @@ public partial class Registro : ContentPage, IPublicPage
         }
         else
         {
-            await DisplayAlert("Aviso", "No podemos continuar sin los permisos de ubicación.", "OK");
+            // Permisos denegados, muestra un mensaje al usuario
+            await DisplayAlertAsync("Aviso", "No podemos continuar sin los permisos de ubicación.", "OK");
         }
 
     }
@@ -43,14 +44,15 @@ public partial class Registro : ContentPage, IPublicPage
     // El método de permisos (copiado de la respuesta anterior)
     public async Task<bool> CheckLocationPermissions()
     {
-
+        // Verificamos el estado actual del permiso
         var status = await Permissions.CheckStatusAsync<Permissions.LocationWhenInUse>();
-
+        // Si no está concedido, solicitamos el permiso
         if (status != PermissionStatus.Granted)
         {
+            // Solicitar permiso
             status = await Permissions.RequestAsync<Permissions.LocationWhenInUse>();
         }
-
+        // Retornamos true si el permiso fue concedido
         return status == PermissionStatus.Granted;
     }
 
@@ -64,9 +66,11 @@ public partial class Registro : ContentPage, IPublicPage
             // Verificamos que el Shell aún exista para evitar el error de 'Object Disposed'
             if (Shell.Current != null)
             {
-                bool answer = await Shell.Current.DisplayAlert("Confirmación", "¿Regresar al inicio?", "Sí", "No");
+                // Mostramos una alerta de confirmación
+                bool answer = await Shell.Current.DisplayAlertAsync("Confirmación", "¿Regresar al inicio?", "Sí", "No");
                 if (answer)
                 {
+                    // Navegamos a la página principal
                     await Shell.Current.GoToAsync("//MainPage");
                 }
             }

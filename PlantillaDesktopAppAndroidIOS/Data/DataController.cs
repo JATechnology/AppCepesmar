@@ -20,8 +20,8 @@ namespace PlantillaDesktopAppAndroidIOS.Data
             public string Mensaje { get; set; } // Mensaje de éxito o error
         }
 
-      
 
+        /*Modelo de datos de los banners en BD obtenidas directamente de la API*/
         public partial class BannerModel
         {
 
@@ -44,7 +44,7 @@ namespace PlantillaDesktopAppAndroidIOS.Data
             }
         }
 
-        /*Modelo de datos de las imagenes en BD*/
+        /*Modelo de datos de las imagenes en BD obtenidas directamente de la API*/
         public partial class Cat_Imagenes
         {
             [PrimaryKey] // Esto evita que SQLite cree dos registros con el mismo ID
@@ -56,6 +56,7 @@ namespace PlantillaDesktopAppAndroidIOS.Data
 
         }
 
+        /*Modelo de datos de las categorias en BD usado en API para obtención de datos */
         public partial class Cat_Categorias
         {
             [PrimaryKey] // Esto evita que SQLite cree dos registros con el mismo ID
@@ -93,13 +94,14 @@ namespace PlantillaDesktopAppAndroidIOS.Data
             public List<ProductoModel> Productos { get; set; }
         }
 
+        /*Union de la tabla de categorias y la tabla de imagenes  */
         public class GrupoCategoria
         {
             public string NombreSeccion { get; set; }
             public List<Cat_Imagenes> Imagenes { get; set; }
         }
 
-
+        // Modelo de datos de los productos por categoría
         public class ProductoModel
         {
             [PrimaryKey, AutoIncrement]

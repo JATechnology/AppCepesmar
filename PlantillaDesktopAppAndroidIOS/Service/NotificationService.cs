@@ -12,6 +12,7 @@ namespace PlantillaDesktopAppAndroidIOS.Service
         // Pasamos la conexión de la DB por el constructor o usamos la de App.Database
         public NotificationService(string dbPath)
         {
+            // Inicializamos la conexión a la base de datos SQLite
             _database = new SQLiteAsyncConnection(dbPath);
             _httpClient = new HttpClient();
 
@@ -36,16 +37,19 @@ namespace PlantillaDesktopAppAndroidIOS.Service
                                   .Where(x => !x.Leido)
                                   .CountAsync();
         }
-
+        // Marca todas las notificaciones como leídas
         public async Task MarkAllAsReadAsync()
         {
+            // Obtiene todas las notificaciones no leídas
             var unread = await _database.Table<NotificacionModel>()
                                         .Where(x => !x.Leido)
                                         .ToListAsync();
-
+            // Marca cada una como leída y actualiza en la base de datos
             foreach (var notif in unread)
             {
+                // Marca como leída
                 notif.Leido = true;
+                // Actualiza en la base de datos
                 await _database.UpdateAsync(notif);
             }
         }
@@ -59,8 +63,10 @@ namespace PlantillaDesktopAppAndroidIOS.Service
                 // Reemplaza con tu URL real
                 var notificacionesApi = await _httpClient.GetFromJsonAsync<List<NotificacionModel>>("https://tuapi.com/notificaciones");
 
+                // Inserta o actualiza las notificaciones en la base de datos local
                 if (notificacionesApi != null)
                 {
+                    // Recorre cada notificación obtenida de la API
                     foreach (var notif in notificacionesApi)
                     {
                         // InsertOrReplace usa el ID de la API para no duplicar en SQLite
@@ -74,9 +80,10 @@ namespace PlantillaDesktopAppAndroidIOS.Service
                 Console.WriteLine($"Error de Sincronización: {ex.Message}");
             }
         }
-
+        // Borra todas las notificaciones locales
         public async Task BorrarTodoAsync()
         {
+            // Elimina todas las filas de la tabla NotificacionModel
             await _database.DeleteAllAsync<NotificacionModel>();
         }
     }

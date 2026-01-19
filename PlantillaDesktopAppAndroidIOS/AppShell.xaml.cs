@@ -12,7 +12,7 @@ namespace PlantillaDesktopAppAndroidIOS
 
 
 
-            // 💡 VERIFICAR: Asegúrate de que "subAcciones" sea la clave y que SubAcciones sea el Tipo.
+            // 💡 registro de rutas para la navegación
             Routing.RegisterRoute(
              "subAcciones",
              typeof(Pages.Funcionalidad.SubAcciones)
@@ -54,7 +54,8 @@ namespace PlantillaDesktopAppAndroidIOS
                     // Lanzamos la alerta de forma segura
                     Dispatcher.Dispatch(async () =>
                     {
-                        bool answer = await DisplayAlert("Confirmación", "¿Deseas regresar al inicio?", "Sí", "No");
+                        // Preguntamos al usuario si desea regresar al inicio
+                        bool answer = await DisplayAlertAsync("Confirmación", "¿Deseas regresar al inicio?", "Sí", "No");
                         if (answer)
                         {
                             // Regresamos al login de forma absoluta

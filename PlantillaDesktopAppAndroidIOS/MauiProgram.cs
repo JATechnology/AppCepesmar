@@ -21,17 +21,19 @@ namespace PlantillaDesktopAppAndroidIOS
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
-
+            // Configuración de logging para depuración en Debug
 #if DEBUG
-    		builder.Logging.AddDebug();
+            builder.Logging.AddDebug();
 #endif
 
-            builder.Services.AddHttpClient<WebServices>(client => // <-- Corregido
+            // Configuración de HttpClient con manejo de certificados SSL
+            builder.Services.AddHttpClient<WebServices>(client => //
             {
                 // Lógica de la URL base para Android/iOS/Windows
                 string baseAddress = DeviceInfo.Platform == DevicePlatform.Android ?
                     "https://10.0.2.2:44344" : "https://localhost:44344";
 
+                // Establecer la dirección base del cliente HTTP
                 client.BaseAddress = new Uri(baseAddress);
             })
         .ConfigurePrimaryHttpMessageHandler(() =>
@@ -39,6 +41,7 @@ namespace PlantillaDesktopAppAndroidIOS
             // Manejo de certificados SSL para Android
             if (DeviceInfo.Platform == DevicePlatform.Android && Debugger.IsAttached)
             {
+                // Devolver un manejador que ignora errores de certificados en Debug
                 return new HttpClientHandler
                 {
                     // Ignorar errores de validación de certificados

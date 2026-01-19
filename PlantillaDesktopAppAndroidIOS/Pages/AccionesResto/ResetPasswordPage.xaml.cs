@@ -6,18 +6,25 @@ namespace PlantillaDesktopAppAndroidIOS.Pages.AccionesResto;
 
 public partial class ResetPasswordPage : ContentPage, IPublicPage
 {
-
+    // Lógica del temporizador
     private int _secondsLeft = 30;
+    // Estado del temporizador
     private bool _timerRunning = false;
+    // Código correcto simulado
     private const string CodigoCorrecto = "123456"; // Simulación
+    // Lista de contraseñas prohibidas
     private readonly string[] ContrasenasProhibidas = { "Password123*", "12345678a*", "Admin123*", "Mypassword1*" };
+
+    //Constructor
     public ResetPasswordPage()
 	{
 		InitializeComponent();
+        // Iniciar el temporizador al cargar la página
         StartTimer();
     }
 
 
+    // 4. Validación de Contraseña Común
     private bool EsContrasenaComun(string pw)
     {
         // Comparamos ignorando mayúsculas/minúsculas
@@ -27,14 +34,17 @@ public partial class ResetPasswordPage : ContentPage, IPublicPage
     // 1. Validación del Código
     private void OnCodeTextChanged(object sender, TextChangedEventArgs e)
     {
+        // Comparar con el código correcto
         if (e.NewTextValue == CodigoCorrecto)
         {
+            // Mostrar sección de nueva contraseña
             SectionNewPassword.IsVisible = true;
             BtnGuardar.IsVisible = true;
             LblCodeError.IsVisible = false;
         }
         else if (e.NewTextValue.Length >= 6)
         {
+            // Código incorrecto
             LblCodeError.IsVisible = true;
         }
     }
@@ -44,54 +54,69 @@ public partial class ResetPasswordPage : ContentPage, IPublicPage
     {
         // 8 caracteres, 1 Mayúscula, 1 Número, 1 Carácter Especial
         var regex = new Regex(@"^(?=.*[A-Z])(?=.*\d)(?=.*[@$!#%*?&])[A-Za-z\d@$!#%*?&]{8,}$");
+        //retorno de la validación
         return regex.IsMatch(password);
     }
 
     // 3. Lógica del Timer de Reenvío
     private async void StartTimer()
     {
+        // Evitar múltiples timers simultáneos
         _secondsLeft = 30;
+        // Desactivar botón mientras corre el temporizador
         BtnResend.IsEnabled = false;
+        // Estado del temporizador
         _timerRunning = true;
 
+
+        // Cuenta regresiva
         while (_secondsLeft > 0)
         {
             LblTimer.Text = $"Disponible en {_secondsLeft}s";
             await Task.Delay(1000);
             _secondsLeft--;
         }
-
+        // Reiniciar estado
         LblTimer.Text = "";
+        // Rehabilitar botón
         BtnResend.IsEnabled = true;
+        // Estado del temporizador
         _timerRunning = false;
     }
 
+    // Evento del botón de reenvío
     private void OnResendClicked(object sender, EventArgs e)
     {
         // Aquí llamarías a tu servicio de correo
         StartTimer();
     }
 
-
+    // 5. Validación en Tiempo Real de la Contraseña
     private void OnPasswordChanged(object sender, TextChangedEventArgs e)
     {
+        // Obtener las contraseñas ingresadas
         string pass1 = EntryNewPass.Text ?? "";
         string pass2 = EntryConfirmPass.Text ?? "";
 
+        // Validaciones
         bool esSegura = CalcularFuerza(pass1) == 3;
         bool esComun = EsContrasenaComun(pass1); // Nueva validación
+
+        // Verificar si coinciden
         bool coinciden = !string.IsNullOrEmpty(pass1) && pass1 == pass2;
+        // Actualizar barra de fuerza
         int score = CalcularFuerza(pass1);
+        // Llamada al método para actualizar la barra
         ActualizarBarraFuerza(score);
 
-
+        // Lógica para activar/desactivar el botón Guardar
         if (esSegura && coinciden && !esComun)
         {
             // Estado: TODO CORRECTO
             BtnGuardar.IsEnabled = true;
             BtnGuardar.Opacity = 1.0;
 
-
+            // Ocultamos el mensaje de error
             LblPassError.IsVisible = false;
             LblPassSuccess.IsVisible = true; // Mostramos el mensaje de éxito
         }
@@ -104,12 +129,18 @@ public partial class ResetPasswordPage : ContentPage, IPublicPage
             LblPassSuccess.IsVisible = false; // Ocultamos el mensaje de éxito
             LblPassError.IsVisible = true;
 
-            if (!coinciden && !string.IsNullOrEmpty(pass2))
+            // Mensajes de error específicos
+            if (!coinciden && !string.IsNullOrEmpty(pass2)) { 
+                // Asignar mensaje de error
                 LblPassError.Text = "Las contraseñas no coinciden.";
-            else if (!esSegura && !string.IsNullOrEmpty(pass1))
+            }
+            else if (!esSegura && !string.IsNullOrEmpty(pass1)) { 
                 LblPassError.Text = "La contraseña debe ser más fuerte.";
-            else
+            }
+            else {
+                // Contraseña común
                 LblPassError.IsVisible = false;
+            }
         }
     }
 
@@ -126,9 +157,11 @@ private void ActualizarBarraFuerza(int score)
         // Resetear todas las barras a gris antes de pintar
         StrengthBar1.Color = StrengthBar2.Color = StrengthBar3.Color = grisClaro;
 
+        // Actualizar según el score
         switch (score)
         {
             case 0:
+                // No cumple ningún requisito
                 LblStrengthText.Text = "Seguridad: Muy débil";
                 LblStrengthText.TextColor = Colors.Gray;
                 break;
@@ -156,7 +189,9 @@ private void ActualizarBarraFuerza(int score)
 
     private void OnTogglePasswordClicked(object sender, EventArgs e)
     {
+        // Obtener el botón y su parámetro
         var button = sender as ImageButton;
+        // Obtener el parámetro (new o confirm)
         string parameter = button.CommandParameter.ToString();
 
         // Determinar qué campo estamos afectando
@@ -169,8 +204,13 @@ private void ActualizarBarraFuerza(int score)
         button.Source = targetEntry.IsPassword ? "eye_closed.svg" : "eye_open.svg";
     }
 
+    // Método para calcular la fuerza de la contraseña
+    //<summary>
+    //<param name="pw">Contraseña a evaluar</param>
+    //</summary>
     private int CalcularFuerza(string pw)
     {
+        // Validar entrada
         if (string.IsNullOrEmpty(pw)) return 0;
 
         int score = 0;
@@ -183,8 +223,10 @@ private void ActualizarBarraFuerza(int score)
         // Requisito 3: Carácter especial
         if (Regex.IsMatch(pw, @"[@$!%#*?&%]")) score++;
 
+        // Requisito 4: Longitud mínima 8
         if (pw.Length >= 8) score++;
 
+        // Retornar el score total
         return score;
     }
     private void LimpiarCampos()
@@ -202,27 +244,36 @@ private void ActualizarBarraFuerza(int score)
         // Opcional: Ocultar de nuevo la sección de password
         SectionNewPassword.IsVisible = false;
     }
+
+    // Evento del botón Guardar
     private async void OnGuardarClicked(object sender, EventArgs e)
     {
+        // 1. Validar código 
         if (!ValidarPassword(EntryNewPass.Text))
         {
+            // 2. Validar contraseña compleja
             LblPassError.Text = "La contraseña debe tener 8 caracteres, una mayúscula, un número y un carácter especial.";
             return;
         }
         // 3. Limpieza de seguridad
         LimpiarCampos();
+        // 4. Validar contraseña coinciden
         if (EntryNewPass.Text != EntryConfirmPass.Text)
         {
+            // 4. Validar que coincidan
             LblPassError.Text = "Las contraseñas no coinciden.";
             return;
         }
-
-        await DisplayAlert("Éxito", "Tu contraseña ha sido actualizada", "OK");
+        // Simular actualización de contraseña
+        await DisplayAlertAsync("Éxito", "Tu contraseña ha sido actualizada", "OK");
+        // Navegar a la página de éxito
         await Shell.Current.GoToAsync("//SuccessPagina");
     }
 
+    // Evento del botón Cancelar
     private async void OnCancelarClicked(object sender, EventArgs e)
     {
+        // Navegar hacia atrás
         await Navigation.PopAsync();
     }
 

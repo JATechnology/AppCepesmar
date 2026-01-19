@@ -27,7 +27,7 @@ public partial class Restore : ContentPage, IPublicPage
         string email = EntryEmail.Text;
 
         // Aquí iría tu lógica para conectar con el API de correos
-        await DisplayAlert("Código Enviado",
+        await DisplayAlertAsync("Código Enviado",
             $"Si el correo {email} está registrado, recibirás las instrucciones en breve.",
             "OK");
 
@@ -35,6 +35,7 @@ public partial class Restore : ContentPage, IPublicPage
         await Shell.Current.GoToAsync("//ResetPasswordPagina");
     }
 
+    // Maneja el botón de cancelar
     private async void OnCancelarClicked(object sender, EventArgs e)
     {
         // Regresa a la página anterior (Login)

@@ -10,34 +10,35 @@ namespace PlantillaDesktopAppAndroidIOS.Pages
 {
     public partial class MainPage : ContentPage
     {
+        // Servicio web de obtencion de elementos de API
         readonly PressRepository service = new PressRepository();
+        // Servicio de Categorías
         private readonly CategoriaService _categoriaService;
         public MainPage(CategoriaService service)
         {
             InitializeComponent();
 
             Title = "";
+            // 3. Asignamos el valor. Aquí es donde deja de ser NULL por la inyección de dependencias
             _categoriaService = service;
         }
 
+        // Método para acciones del botón de login
         private async void ButtonLogin_Clicked(object sender, EventArgs e)
         {
 
             try
             {
-
-                /*Pruebas */
-
-                
-          
-            string usuario=UsernameEntry.Text;
+                // 2. Obtener los datos ingresados por el usuario
+                string usuario =UsernameEntry.Text;
             string pass = PasswordEntry.Text;
 
-
+                /*Pruebas */
                 usuario = "leorodriguez";
                 pass = "Pruebita";
 
-            string response = JsonSerializer.Serialize(service.Getosd(usuario, pass));
+                // Serializar los datos a JSON
+                string response = JsonSerializer.Serialize(service.Getosd(usuario, pass));
 
 
 
@@ -47,22 +48,21 @@ namespace PlantillaDesktopAppAndroidIOS.Pages
                 Encoding.UTF8,
                 "application/json" // Indicar que el contenido es JSON
             );
-           
 
-            if (response.Contains("Bienvenido"))
+                // Simular Validacion de respuesta de API
+                if (response.Contains("Bienvenido"))
             {
-
-                string fakeToken = Guid.NewGuid().ToString();
-                string userId = "1001";
+                    // Simular token y userId
+                    string fakeToken = Guid.NewGuid().ToString();
+                    // Simular userId
+                    string userId = "1001";
 
                 // 1. Guardar la sesión y datos en SecureStorage
                 await AuthService.LoginAsync(fakeToken, userId, usuario);
-
-                await DisplayAlertAsync("Éxito", $"Bienvenido, {usuario}.", "OK");
+                    // Mostrar mensaje de bienvenida
+                    await DisplayAlertAsync("Éxito", $"Bienvenido, {usuario}.", "OK");
 
                 // 2. Navegar a la interfaz principal (AppShell)
-
-          
                     MainThread.BeginInvokeOnMainThread(async () =>
                     {
                       
@@ -76,12 +76,14 @@ namespace PlantillaDesktopAppAndroidIOS.Pages
                 }
             else
             {
-                await DisplayAlertAsync("Error", "Credenciales inválidas.", "OK");
+                    // Mostrar mensaje de error
+                    await DisplayAlertAsync("Error", "Credenciales inválidas.", "OK");
             }
 
             }
             catch (Exception ex)
             {
+                // Manejo de errores
                 await DisplayAlertAsync("Error", $"Ocurrió un error: {ex.Message}", "OK");
                 return;
             }
@@ -91,16 +93,18 @@ namespace PlantillaDesktopAppAndroidIOS.Pages
 
         private async void OnForgotPasswordTapped(object sender, TappedEventArgs e)
         {
+            // Acción al tocar "¿Olvidaste tu contraseña?"
             DisplayAlertAsync( "Recuperar Contraseña", "Se ha iniciado el proceso de recuperación de contraseña.", "OK");
             // Aquí deberías implementar la lógica para la recuperación de contraseña.
 
 
-           // MainThread.BeginInvokeOnMainThread(() => Application.Current.MainPage = new Restore());
-
+            
+            // Navegamos a la página de recuperación de contraseña
             MainThread.BeginInvokeOnMainThread(async () =>
             {
                 // Esperamos un momento a que el Shell esté listo en pantalla
                 await Task.Delay(100);
+                // Navegamos a la página de recuperación
                 await Shell.Current.GoToAsync("//Recupera");
             });
 
@@ -110,18 +114,19 @@ namespace PlantillaDesktopAppAndroidIOS.Pages
 
         private async void ButtonRegistrarme_Clicked(object sender, EventArgs e)
         {
-    
+            // Acción al tocar "¿No tienes una cuenta? Regístrate"
             DisplayAlertAsync( "Proporcionanos tu ubicación", "Para seguir el proceso de registro sera necesario proporcionar tu ubicación", "OK");
-            // Aquí deberías implementar la lógica para la recuperación de contraseña.
 
-            
+
+            // Navegamos a la página de solcitud de ubicación
             MainThread.BeginInvokeOnMainThread(async () => 
         {
             // Esperamos un momento a que el Shell esté listo en pantalla
-            await Task.Delay(100); 
+            await Task.Delay(100);
+            // Navegamos a la página de ubicación
             await Shell.Current.GoToAsync("//Ubicacion"); 
         });
-            // MainThread.BeginInvokeOnMainThread(() => Application.Current.MainPage = new Registro());
+           
 
         }
 

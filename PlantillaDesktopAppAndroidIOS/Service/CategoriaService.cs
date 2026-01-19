@@ -12,14 +12,16 @@ namespace PlantillaDesktopAppAndroidIOS.Service
 {
     public class CategoriaService
     {
+        // Servicio de acceso a la API
         private readonly PressRepository servicio = new PressRepository();
 
-
+        // Conexión a la base de datos SQLite
         private readonly SQLiteAsyncConnection _database;
         private readonly HttpClient _httpClient;
 
         public CategoriaService(string dbPath)
         {
+            // Inicializamos la conexión a la base de datos SQLite
             _database = new SQLiteAsyncConnection(dbPath);
             _httpClient = new HttpClient();
         }
@@ -30,10 +32,11 @@ namespace PlantillaDesktopAppAndroidIOS.Service
             try
             {
                 // Solo para limpiar duplicados viejos
-                await _database.DropTableAsync<Cat_Imagenes>();
+               // await _database.DropTableAsync<Cat_Imagenes>();
                 // Solo para limpiar duplicados viejos
-                await _database.DropTableAsync<Cat_Categorias>();
+               // await _database.DropTableAsync<Cat_Categorias>();
 
+                // Crear tablas si no existen
                 await _database.CreateTableAsync<Cat_Categorias>();
                 await _database.CreateTableAsync<Cat_Imagenes>();
             }
@@ -51,11 +54,13 @@ namespace PlantillaDesktopAppAndroidIOS.Service
             {
                 // Ajusta esta URL a tu endpoint de categorías
                 var categfo = servicio.ListarCategoria();
+
+                // Retornamos la lista de categorías
                 return categfo;
             }
             catch { return null; }
         }
-
+        // --- MÉTODOS DE LA API (LECTURA) ---
         public async Task<List<Cat_Imagenes>> GetImagenesDesdeApiAsync()
         {
             try
@@ -88,19 +93,23 @@ namespace PlantillaDesktopAppAndroidIOS.Service
                 {
                     // Calculamos el Hash localmente porque la API es de solo lectura
                     string hashNuevo = CalcularHash(imgApi.Imagen);
-
+                    // Buscamos si ya existe en la BD local
                     var local = await _database.Table<Cat_Imagenes>()
                                                .Where(x => x.ImgID == imgApi.ImgID)
                                                .FirstOrDefaultAsync();
-
+                    // Si no existe, o si el CheckSum es diferente, actualizamos
                     if (local == null)
                     {
+                        // Nueva imagen
                         imgApi.CheckSum = hashNuevo;
+                        // Insertamos la nueva imagen
                         await _database.InsertAsync(imgApi);
                     }
                     else if (local.CheckSum != hashNuevo)
                     {
+                        // Imagen actualizada
                         imgApi.CheckSum = hashNuevo;
+                        // Actualizamos la imagen existente
                         await _database.UpdateAsync(imgApi);
                     }
                 }
@@ -120,8 +129,9 @@ namespace PlantillaDesktopAppAndroidIOS.Service
                 // Agrupamos las imágenes según su destino para armar los renglones
                 return categorias.Select(c => new GrupoCategoria
                 {
+                    // Asignamos el nombre de la sección
                     NombreSeccion = c.NombreCategoria,
-
+                    // Filtramos las imágenes que pertenecen a esta categoría
                     Imagenes = todasLasImgs.Where(i => i.TitutoImagen == c.NombreCategoria).ToList()
 
                 }).ToList();
@@ -136,16 +146,19 @@ namespace PlantillaDesktopAppAndroidIOS.Service
 
         private string CalcularHash(byte[] datos)
         {
+            // Usamos SHA256 para calcular el hash de los datos
             if (datos == null || datos.Length == 0) return string.Empty;
+            // Crear instancia de SHA256
             using var sha256 = SHA256.Create();
+            // Calcular el hash y convertirlo a una cadena hexadecimal
             return BitConverter.ToString(sha256.ComputeHash(datos)).Replace("-", "");
         }
     }
 
     // --- MODELOS DE APOYO ---
 
- 
 
+    // Modelo combinado de Categoría e Imágenes para el menú
     public class CategoriaModel
     {
         [PrimaryKey]
