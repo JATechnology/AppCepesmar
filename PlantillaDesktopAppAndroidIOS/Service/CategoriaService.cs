@@ -32,9 +32,9 @@ namespace PlantillaDesktopAppAndroidIOS.Service
             try
             {
                 // Solo para limpiar duplicados viejos
-               // await _database.DropTableAsync<Cat_Imagenes>();
+                await _database.DropTableAsync<Cat_Imagenes>();
                 // Solo para limpiar duplicados viejos
-               // await _database.DropTableAsync<Cat_Categorias>();
+                await _database.DropTableAsync<Cat_Categorias>();
 
                 // Crear tablas si no existen
                 await _database.CreateTableAsync<Cat_Categorias>();

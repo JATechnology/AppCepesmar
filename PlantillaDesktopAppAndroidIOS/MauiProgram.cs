@@ -1,4 +1,4 @@
-﻿using CommunityToolkit.Maui; // Necesario para Debugger.IsAttached
+﻿using CommunityToolkit.Maui; 
 using Microsoft.Extensions.DependencyInjection; // Define IServiceCollection
 using Microsoft.Extensions.Logging;
 using PlantillaDesktopAppAndroidIOS.Service;

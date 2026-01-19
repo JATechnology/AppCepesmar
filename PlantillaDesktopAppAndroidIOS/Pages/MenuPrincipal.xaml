@@ -78,36 +78,30 @@
                     <CollectionView.ItemTemplate>
                         <DataTemplate x:DataType="data:DataController+GrupoCategoria">
                             <StackLayout Padding="10">
-                                <Label Text="{Binding NombreSeccion}" 
-                           FontSize="20" 
-                           FontAttributes="Bold" 
-                           TextColor="Black" />
+                                <Label Text="{Binding NombreSeccion}" FontAttributes="Bold" FontSize="20" />
 
-                                <CarouselView ItemsSource="{Binding Imagenes}" HeightRequest="200">
-                                    <CarouselView.ItemTemplate>
+                                <CollectionView ItemsSource="{Binding Imagenes}" 
+                                ItemsLayout="HorizontalList"
+                                HeightRequest="200"
+                                SelectionMode="None">
+                                    <CollectionView.ItemTemplate>
                                         <DataTemplate x:DataType="data:DataController+Cat_Imagenes">
                                             <Image Source="{Binding Imagen, Converter={StaticResource ByteToImage}}" 
-                                       Aspect="AspectFill" 
-                                       HorizontalOptions="Center" 
-                                       WidthRequest="300">
-                                                <Image.Clip>
-                                                    <RoundRectangleGeometry CornerRadius="15" Rect="0,0,300,200" />
-                                                </Image.Clip>
-                                                
+                                   Aspect="AspectFill"
+                                   WidthRequest="250" 
+                                   Margin="5">
                                                 <Image.GestureRecognizers>
-                                                <TapGestureRecognizer 
-                                                    Tapped="OnImagenTapped"
-                                                    CommandParameter="{Binding .}" /> 
-                                                    </Image.GestureRecognizers>
-                                            </Image> />
+                                                    <TapGestureRecognizer Tapped="OnImagenTapped" CommandParameter="{Binding .}" />
+                                                </Image.GestureRecognizers>
+                                            </Image>
                                         </DataTemplate>
-                                    </CarouselView.ItemTemplate>
-                                </CarouselView>
+                                    </CollectionView.ItemTemplate>
+                                </CollectionView>
+
                             </StackLayout>
                         </DataTemplate>
                     </CollectionView.ItemTemplate>
                 </CollectionView>
-
             </VerticalStackLayout>
         </ScrollView>
 

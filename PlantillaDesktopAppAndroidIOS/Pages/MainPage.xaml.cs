@@ -104,6 +104,8 @@ namespace PlantillaDesktopAppAndroidIOS.Pages
             {
                 // Esperamos un momento a que el Shell esté listo en pantalla
                 await Task.Delay(100);
+
+                Application.Current.MainPage = new AppShell();
                 // Navegamos a la página de recuperación
                 await Shell.Current.GoToAsync("//Recupera");
             });
@@ -124,6 +126,7 @@ namespace PlantillaDesktopAppAndroidIOS.Pages
             // Esperamos un momento a que el Shell esté listo en pantalla
             await Task.Delay(100);
             // Navegamos a la página de ubicación
+            Application.Current.MainPage = new AppShell();
             await Shell.Current.GoToAsync("//Ubicacion"); 
         });
            
