@@ -1,11 +1,12 @@
 using PlantillaDesktopAppAndroidIOS.Classes;
+using PlantillaDesktopAppAndroidIOS.Service;
 
 namespace PlantillaDesktopAppAndroidIOS.Pages.Funcionalidad;
 
 public partial class SubAcciones : ContentPage
 {
 
-
+    private CategoriaService _categoria;
     public SubAcciones()
     {
         InitializeComponent();
@@ -24,7 +25,7 @@ public partial class SubAcciones : ContentPage
             // 2. Se redirige al Login (Asíncrono, se ejecuta después del Task.Delay si existe)
             MainThread.BeginInvokeOnMainThread(() =>
             {
-                Application.Current.MainPage = new MainPage();
+                Application.Current.MainPage = new MainPage(_categoria);
             });
         }
     }

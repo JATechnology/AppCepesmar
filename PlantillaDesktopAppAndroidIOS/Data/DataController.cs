@@ -1,16 +1,18 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using SQLite;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace PlantillaDesktopAppAndroidIOS.Data
 {
-    internal class DataController
+    public class DataController
     {
 
 
 
         // Modelo que se recibe de la API si el login es exitoso
-        public class UsuarioAutenticado
+        public partial class UsuarioAutenticado
         {
             public bool Exito { get; set; }
             public int IdUsuario { get; set; }
@@ -19,5 +21,96 @@ namespace PlantillaDesktopAppAndroidIOS.Data
         }
 
       
+
+        public partial class BannerModel
+        {
+
+            [PrimaryKey, AutoIncrement]
+            public int Id { get; set; }
+
+            public string RutaDestino { get; set; }
+            public byte[] DatosImagen { get; set; } // Los bytes de la API
+
+            // Esta es la propiedad que usaremos en el Binding del XAML
+            [SQLite.Ignore]
+            public ImageSource ImagenSource
+            {
+                get
+                {
+                    if (DatosImagen == null || DatosImagen.Length == 0) return null;
+                    // Usamos FromStream para que el motor de renderizado sea más eficiente
+                    return ImageSource.FromStream(() => new MemoryStream(DatosImagen));
+                }
+            }
+        }
+
+        /*Modelo de datos de las imagenes en BD*/
+        public partial class Cat_Imagenes
+        {
+            [PrimaryKey] // Esto evita que SQLite cree dos registros con el mismo ID
+            public int ImgID { get; set; }
+            public byte[] Imagen { get; set; }
+            public string TitutoImagen { get; set; }
+            public string DestinoImagen { get; set; }
+            public string CheckSum { get; set; }
+
+        }
+
+        public partial class Cat_Categorias
+        {
+            [PrimaryKey] // Esto evita que SQLite cree dos registros con el mismo ID
+            public int Cat_ID { get; set; }
+            public string NombreCategoria { get; set; }
+            public Nullable<System.DateTime> UltimaActualizacion { get; set; }
+            public Nullable<int> ProductosID { get; set; }
+        }
+
+
+
+
+
+
+        /*Modelo de notificaciones leidas*/
+        public class NotificacionModel
+        {
+            [PrimaryKey, AutoIncrement]
+            public int Id { get; set; }
+            public string Titulo { get; set; }
+            public string Mensaje { get; set; }
+            public bool Leido { get; set; } // Este es el campo clave
+            public DateTime Fecha { get; set; }
+        }
+
+        /*Modelo de datos de los productos del catalogo*/
+        public class CategoriaModel
+        {
+            [PrimaryKey]
+            public int Id { get; set; }
+            public string NombreCategoria { get; set; }
+            public string UltimaActualizacion { get; set; } // El "detector" de cambios
+
+            [Ignore] // No se guarda directamente en la tabla de Categoria
+            public List<ProductoModel> Productos { get; set; }
+        }
+
+        public class GrupoCategoria
+        {
+            public string NombreSeccion { get; set; }
+            public List<Cat_Imagenes> Imagenes { get; set; }
+        }
+
+
+        public class ProductoModel
+        {
+            [PrimaryKey, AutoIncrement]
+            public int LocalId { get; set; }
+            public int CategoriaId { get; set; } // Llave foránea
+            public byte[] ImagenUrl { get; set; }
+            public string Titulo { get; set; }
+
+            [Ignore]
+            public ImageSource ImagenSource => ImagenUrl != null
+              ? ImageSource.FromStream(() => new MemoryStream(ImagenUrl)) : null;
+        }
     }
 }

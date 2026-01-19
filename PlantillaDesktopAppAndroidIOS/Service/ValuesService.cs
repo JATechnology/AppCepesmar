@@ -8,7 +8,7 @@ namespace PlantillaDesktopAppAndroidIOS.Service
     {
         // public static readonly string ImagesBaseURL = "http://mirepogavilanch2.azurewebsites.net/images/";
         //public static readonly string ApiUrl = "https://localhost:44379/CuarentenaAPI/API/Values/";
-        public static readonly string ApiUrl = "https://localhost:44344/api/Values/";
+        public static readonly string ApiUrl = "http://192.168.1.69/APICepesmart/api/Values/";
         public static readonly string ApiUrlAnd = "http://192.168.1.69/Examplalogin/api/Values/";
 
 

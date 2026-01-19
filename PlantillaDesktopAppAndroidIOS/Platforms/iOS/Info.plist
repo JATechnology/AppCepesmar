@@ -33,4 +33,9 @@
 	<key>NSLocationWhenInUseUsageDescription</key>
 <string>Cepesmar APP recopila datos de ubicación para mostrar sucursales, menús y funciones en tu región o país, incluso cuando la aplicación esta cerrada o no está en uso.</string>
 </dict>
+<key>NSAppTransportSecurity</key>
+<dict>
+    <key>NSAllowsArbitraryLoads</key>
+    <true/>
+</dict>
 </plist>

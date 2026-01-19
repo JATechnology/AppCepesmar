@@ -1,9 +1,9 @@
-﻿using Microsoft.Extensions.Logging;
-using PlantillaDesktopAppAndroidIOS.Service;
+﻿using CommunityToolkit.Maui; // Necesario para Debugger.IsAttached
 using Microsoft.Extensions.DependencyInjection; // Define IServiceCollection
-using System.Net.Http;                         // Define AddHttpClient (extensión)
+using Microsoft.Extensions.Logging;
+using PlantillaDesktopAppAndroidIOS.Service;
 using System.Diagnostics;
-using CommunityToolkit.Maui; // Necesario para Debugger.IsAttached
+using System.Net.Http;                         // Define AddHttpClient (extensión)
 // ... otros usings ...
 
 namespace PlantillaDesktopAppAndroidIOS
@@ -55,14 +55,37 @@ namespace PlantillaDesktopAppAndroidIOS
              builder.Services.AddTransient<Pages.MenuPrincipal>();
              builder.Services.AddTransient<Pages.Registro>();
              builder.Services.AddTransient<Pages.Restore>();
+            //*Acciones Registro Signup *//
              builder.Services.AddTransient<Pages.AccionesSignUp.BirthdayView>();
              builder.Services.AddTransient<Pages.AccionesSignUp.PassView>();
-             builder.Services.AddTransient<Pages.AccionesSignUp.SingUp>();
+            builder.Services.AddTransient<Pages.AccionesSignUp.RegistrationSuccessPage>();
+            builder.Services.AddTransient<Pages.AccionesSignUp.SingUp>();
              builder.Services.AddTransient<Pages.AccionesSignUp.TermsPage>();
              builder.Services.AddTransient<Pages.AccionesSignUp.VerificationPage>();
-             builder.Services.AddTransient<Pages.AccionesSignUp.RegistrationSuccessPage>();
 
-             builder.Services.AddTransient<Pages.Funcionalidad.SubAcciones>();
+            //*Acciones Restore *//
+
+            builder.Services.AddTransient<Pages.AccionesResto.ResetPasswordPage>();
+            builder.Services.AddTransient<Pages.AccionesResto.SuccessPage>();
+
+            //*Acciones Espera *//
+            builder.Services.AddTransient<Pages.Espera.LoadingPage>();
+
+            //*Acciones Funcionalidad *//
+            builder.Services.AddTransient<Pages.Funcionalidad.SubAcciones>();
+
+
+            //*Acciones Menu *//
+            builder.Services.AddTransient<Pages.Menus.BotonCatalogo>();
+            builder.Services.AddTransient<Pages.Menus.MenuInferior>();
+
+            // Registrar el servicio como Singleton (una sola instancia para toda la app)
+            string dbPath = Path.Combine(FileSystem.AppDataDirectory, "mariscos.db3");
+            builder.Services.AddSingleton(new CategoriaService(dbPath));
+
+            // Registrar las páginas
+            builder.Services.AddTransient<Pages.Espera.LoadingPage>();
+            builder.Services.AddTransient<Pages.MainPage>(); 
 
 
 

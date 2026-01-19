@@ -5,8 +5,22 @@
     xmlns:pages="clr-namespace:PlantillaDesktopAppAndroidIOS.Pages"
     xmlns:subvista="clr-namespace:PlantillaDesktopAppAndroidIOS.Pages.AccionesSignUp"
     xmlns:restorevista="clr-namespace:PlantillaDesktopAppAndroidIOS.Pages.AccionesResto"
+    xmlns:menuses="clr-namespace:PlantillaDesktopAppAndroidIOS.Pages.Menus"
+    xmlns:esperas="clr-namespace:PlantillaDesktopAppAndroidIOS.Pages.Espera"
     x:Class="PlantillaDesktopAppAndroidIOS.AppShell"
-    Title="PlantillaDesktopAppAndroidIOS">
+    Title="PlantillaDesktopAppAndroidIOS"
+    FlyoutBehavior="Disabled">
+
+    <ShellContent
+      Title="Loading"
+      ContentTemplate="{DataTemplate esperas:LoadingPage}"
+      Route="LoadingPage" 
+      FlyoutItemIsVisible="False" />
+
+    <ShellContent
+      Title="Inicio"
+      ContentTemplate="{DataTemplate pages:MenuPrincipal}"
+      Route="MenuPrincipal" />
 
 
 
@@ -81,5 +95,12 @@
     Title="SuccessPagina"
     ContentTemplate="{DataTemplate restorevista:SuccessPage}"
     Route="SuccessPagina" />
+            <!--Pantalla de carga  -->
+
+  
+
+    
+    
+
 
 </Shell>

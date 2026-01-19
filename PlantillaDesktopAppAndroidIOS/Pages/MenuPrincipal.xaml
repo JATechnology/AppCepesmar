@@ -1,59 +1,117 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+<pages:BaseMenu xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="PlantillaDesktopAppAndroidIOS.Pages.MenuPrincipal"              
+             xmlns:pages="clr-namespace:PlantillaDesktopAppAndroidIOS.Pages.Menus"
+             x:Class="PlantillaDesktopAppAndroidIOS.Pages.MenuPrincipal"    
+             xmlns:local="clr-namespace:PlantillaDesktopAppAndroidIOS.Pages"
+                
+             xmlns:controls="clr-namespace:PlantillaDesktopAppAndroidIOS.Pages.Menus"
+             xmlns:data="clr-namespace:PlantillaDesktopAppAndroidIOS.Data"
              Title="Menu Principal">
+    <ContentPage.Resources>
+        <local:ByteArrayToImageSourceConverter x:Key="ByteToImage" />
+    </ContentPage.Resources>
 
-        <ContentPage.ToolbarItems>
+    <Grid RowDefinitions="*, Auto">
+        <!--<Grid>
+            <ScrollView x:Name="ContenidoPrincipal" IsVisible="False">
+            </ScrollView>
 
-        <ToolbarItem Text="Logout" Priority="1" Order="Secondary" Clicked="OnLogoutClicked" />
+            <VerticalStackLayout x:Name="LoadingOverlay" 
+                         VerticalOptions="Center" 
+                         HorizontalOptions="Center">
+                <ActivityIndicator IsRunning="True" Color="Blue" />
+                <Label Text="Cargando menú..." />
+            </VerticalStackLayout>
+        </Grid>-->
 
-</ContentPage.ToolbarItems>
+        <RefreshView Command="{Binding RefreshCommand}">
+            <ScrollView>
+            </ScrollView>
+        </RefreshView>
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="30" Spacing="25">
 
-<ContentPage.Content>
+                <Image Source="logocepesmar.png" HeightRequest="70" HorizontalOptions="Center" />
 
-        <ScrollView>
-            <Grid Margin="5">
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="130" />
-                    <RowDefinition Height="130" />
-                    <RowDefinition Height="130" />
+                <Grid RowDefinitions="Auto, Auto" Margin="0,10">
 
-                </Grid.RowDefinitions>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="115" />
-                    <ColumnDefinition Width="115" />
-                    <ColumnDefinition Width="115" />
-                </Grid.ColumnDefinitions>
-                <Label  Grid.Column="0"  Grid.Row="0" Grid.ColumnSpan="1"  Text="Entradas"   />
-                <Button Grid.Column="1" Grid.Row="0" Text="Mover por HU's (Individual)" x:Name="Btn2" Clicked="Btn2_Clicked"/>
-                <Button Grid.Column="2" Grid.Row="0" Text="Mover varios materiales (Masivo)" x:Name="Btn1"  />
+                    <CarouselView x:Name="CarouselBannerse"
+              ItemsSource="{Binding MisBanners}"
+              Loop="True"
+              Scrolled="OnCarouselScrolled"   
+              ItemsUpdatingScrollMode="KeepLastItemInView">
+                        <CarouselView.ItemsLayout>
+                            <LinearItemsLayout Orientation="Horizontal" 
+                           ItemSpacing="0" 
+                           SnapPointsAlignment="Center" 
+                           SnapPointsType="MandatorySingle" />
+                        </CarouselView.ItemsLayout>
+                        <CarouselView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Padding="0">
+                                    <Image Source="{Binding ImagenSource}" 
+                       Aspect="AspectFill"
+                       HeightRequest="200"
+                       HorizontalOptions="Fill" />
+                                </Grid>
+                            </DataTemplate>
+                        </CarouselView.ItemTemplate>
+                        <CarouselView.EmptyView>
+                            <Label Text="Cargando promociones..." HorizontalOptions="Center" VerticalOptions="Center" />
+                        </CarouselView.EmptyView>
+                    </CarouselView>
 
+                    <IndicatorView x:Name="indicatorView"
+                       Grid.Row="1"
+                       HorizontalOptions="Center"
+                       IndicatorColor="LightGray"
+                       SelectedIndicatorColor="DeepSkyBlue"
+                       Margin="0,5,0,0" />
+                    <IndicatorView x:Name="indicadorBanners" 
+               IndicatorColor="LightGray" 
+               SelectedIndicatorColor="DarkGray" 
+               HorizontalOptions="Center" />
+                </Grid>
 
-                <Label  Grid.Column="0"  Grid.Row="2" Grid.ColumnSpan="1"  Text="Salidas"   />
-                <Button Grid.Column="1" Grid.Row="2" Text="Desbloqueo por HU's" x:Name="Btn3"  />
-                <Button Grid.Column="2" Grid.Row="2" Text="Desbloqueo de varios materiales" x:Name="Btn4"  />
-                <Entry   Grid.Row="4"  Placeholder="Nomina" x:Name="inUsuario" IsEnabled="False" IsReadOnly="False" IsVisible="False"/>
+                <CollectionView x:Name="MiCollectionView">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="data:DataController+GrupoCategoria">
+                            <StackLayout Padding="10">
+                                <Label Text="{Binding NombreSeccion}" 
+                           FontSize="20" 
+                           FontAttributes="Bold" 
+                           TextColor="Black" />
 
-                <!--<Button Grid.Column="0" Grid.Row="0" Text="Prensas Platinas" x:Name="Btn3"  /> 
-          <Button Grid.Column="2" Grid.Row="0" Text="Embarques" x:Name="Btn5"  />
-          
-          <Button Grid.Column="0" Grid.Row="0" Text="Ruteo materiales"  x:Name="Btn4"  />
-           <Button Grid.Column="1" Grid.Row="0" Text="Ruteo Estampados"  x:Name="Btn6" Clicked="Btn6_Clicked"/> 
-          <Button Grid.Column="1" Grid.Row="0" Text="Mover a Presurtido"  x:Name="Btn7" Clicked="Btn7_Clicked" />
-          <Button Grid.Column="2" Grid.Row="0" Text="Surtir Línea" x:Name="Btn8" Clicked="Btn8_Clicked" />
-           <Button Grid.Column="0" Grid.Row="1" Text="Totero" x:Name="Btn9" Clicked="Btn9_Clicked" />
-          <Button Grid.Column="2" Grid.Row="1" Text="Campaña" x:Name="Btn13" Clicked="Btn13_Clicked" />
-          <Button Grid.Column="1" Grid.Row="1" Text="Cuarentena" x:Name="Btn11"  Clicked="Btn11_Clicked"/>
-          <Button Grid.Column="0" Grid.Row="1" Text="MetalFinish" x:Name="Btn12" Clicked="Btn12_Clicked" />
-         <Button Grid.Column="2" Grid.Row="3" Text="Estantes" x:Name="Btn14" Style="{StaticResource BtnWarning}" Clicked="Btn13_Clicked_1" />
-         
-         <Button Grid.Column="1" Grid.Row="3" Text="Column 1, Row 1"  />
-          <Button Grid.Column="2" Grid.Row="3" Text="Column 1, Row 1" />-->
+                                <CarouselView ItemsSource="{Binding Imagenes}" HeightRequest="200">
+                                    <CarouselView.ItemTemplate>
+                                        <DataTemplate x:DataType="data:DataController+Cat_Imagenes">
+                                            <Image Source="{Binding Imagen, Converter={StaticResource ByteToImage}}" 
+                                       Aspect="AspectFill" 
+                                       HorizontalOptions="Center" 
+                                       WidthRequest="300">
+                                                <Image.Clip>
+                                                    <RoundRectangleGeometry CornerRadius="15" Rect="0,0,300,200" />
+                                                </Image.Clip>
+                                                
+                                                <Image.GestureRecognizers>
+                                                <TapGestureRecognizer 
+                                                    Tapped="OnImagenTapped"
+                                                    CommandParameter="{Binding .}" /> 
+                                                    </Image.GestureRecognizers>
+                                            </Image> />
+                                        </DataTemplate>
+                                    </CarouselView.ItemTemplate>
+                                </CarouselView>
+                            </StackLayout>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
 
-            </Grid>
-
-
+            </VerticalStackLayout>
         </ScrollView>
-    </ContentPage.Content>
-</ContentPage>
+
+        <controls:MenuInferior Grid.Row="1" />
+
+    </Grid>
+    </pages:BaseMenu>

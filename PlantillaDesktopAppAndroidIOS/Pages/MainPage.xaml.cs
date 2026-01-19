@@ -1,6 +1,7 @@
 ﻿using Microsoft.Maui.Controls;
 using PlantillaDesktopAppAndroidIOS.Classes;
 using PlantillaDesktopAppAndroidIOS.Data;
+using PlantillaDesktopAppAndroidIOS.Service;
 using System.Text;
 using System.Text.Json;
 
@@ -10,11 +11,13 @@ namespace PlantillaDesktopAppAndroidIOS.Pages
     public partial class MainPage : ContentPage
     {
         readonly PressRepository service = new PressRepository();
-        public MainPage()
+        private readonly CategoriaService _categoriaService;
+        public MainPage(CategoriaService service)
         {
             InitializeComponent();
 
             Title = "";
+            _categoriaService = service;
         }
 
         private async void ButtonLogin_Clicked(object sender, EventArgs e)
@@ -23,9 +26,16 @@ namespace PlantillaDesktopAppAndroidIOS.Pages
             try
             {
 
+                /*Pruebas */
+
+                
           
             string usuario=UsernameEntry.Text;
             string pass = PasswordEntry.Text;
+
+
+                usuario = "leorodriguez";
+                pass = "Pruebita";
 
             string response = JsonSerializer.Serialize(service.Getosd(usuario, pass));
 
@@ -37,7 +47,7 @@ namespace PlantillaDesktopAppAndroidIOS.Pages
                 Encoding.UTF8,
                 "application/json" // Indicar que el contenido es JSON
             );
-
+           
 
             if (response.Contains("Bienvenido"))
             {
@@ -55,9 +65,13 @@ namespace PlantillaDesktopAppAndroidIOS.Pages
           
                     MainThread.BeginInvokeOnMainThread(async () =>
                     {
-                        // Esperamos un momento a que el Shell esté listo en pantalla
-                        await Task.Delay(100);
-                        await Shell.Current.GoToAsync("MenuPrincipal");
+                      
+                        // Esto reinicia el stack y carga el AppShell como raíz
+                        Application.Current.MainPage = new AppShell();
+
+                        // Una vez reiniciado, navegas a la ruta registrada si no es la página de inicio por defecto
+                        await Shell.Current.GoToAsync("//MenuPrincipal");
+                        
                     });
                 }
             else

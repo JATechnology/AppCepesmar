@@ -12,42 +12,28 @@ namespace PlantillaDesktopAppAndroidIOS
     public partial class App : Application
     {
 
+        private static BannerService _bannerService;
+        public static BannerService BannerService =>
+            _bannerService ??= new BannerService(Path.Combine(FileSystem.AppDataDirectory, "mariscos.db3"));
 
+        // Servicio de Categorías (Añadido)
+        private static CategoriaService _categoriaService;
+        public static CategoriaService CategoriaService =>
+            _categoriaService ??= new CategoriaService(Path.Combine(FileSystem.AppDataDirectory, "mariscos.db3"));
+
+        // Servicio de Notificaciones (Añadido)
+        private static NotificationService _notificationService;
+        public static NotificationService NotificationService =>
+            _notificationService ??= new NotificationService(Path.Combine(FileSystem.AppDataDirectory, "mariscos.db3"));
+       
         public App()
         {
             InitializeComponent();
 
 
+            string dbPath = Path.Combine(FileSystem.AppDataDirectory, "Cepesimages.db3");
 
-            /*  MainPage = new ContentPage
-              {
-                  Content = new ActivityIndicator
-                  {
-                      IsRunning = true,
-                      HorizontalOptions = LayoutOptions.Center,
-                      VerticalOptions = LayoutOptions.Center
-                  }
-              };
-              // 2. Iniciar la lógica de decisión de sesión de forma asíncrona
-              Task.Run(InitializeApp);*/
-
-            /*
-                        if (SessionService.IsLoggedIn())
-                        {
-                            // La sesión está activa: CARGAR el Shell completo (con Toolbars, Flyout, etc.)
-                            // MainPage = new MenuPrincipal();
-                            App.Current.MainPage = new NavigationPage(new MenuPrincipal());
-                            //ShellContent..Current.GoToAsync("MenuPrincipal" + nameof(MenuPrincipal));
-                        }
-                        else
-                        {
-                            // Sesión inactiva: Cargar solo la vista de Login.
-                            MainPage = new MainPage();
-                            //Shell.Current.GoToAsync("MainPage");
-                        }
-                    }
-                   */
-
+            
 
         }
 

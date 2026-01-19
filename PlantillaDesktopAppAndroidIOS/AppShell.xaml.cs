@@ -17,14 +17,24 @@ namespace PlantillaDesktopAppAndroidIOS
              "subAcciones",
              typeof(Pages.Funcionalidad.SubAcciones)
          );
-            // 💡 VERIFICAR: Asegúrate de que "subAcciones" sea la clave y que SubAcciones sea el Tipo.
-            Routing.RegisterRoute(
-             "MenuPrincipal",
-             typeof(Pages.MenuPrincipal)
-         );
+         //   // 💡 VERIFICAR: Asegúrate de que "subAcciones" sea la clave y que SubAcciones sea el Tipo.
+         //   Routing.RegisterRoute(
+         //    "MenuPrincipal",
+         //    typeof(Pages.MenuPrincipal)
+         //);
+            //// Registramos las páginas que no están en la barra de navegación principal
+            //Routing.RegisterRoute("NotificacionesPage", typeof(Pages.NotificacionesPage));
+            //Routing.RegisterRoute("DetalleCategoriaPage", typeof(Pages.DetalleCategoriaPage));
+            //Routing.RegisterRoute("PromocionesPage", typeof(Pages.PromocionesPage));
 
-       
-            
+
+
+
+
+
+
+
+
 
         }
 

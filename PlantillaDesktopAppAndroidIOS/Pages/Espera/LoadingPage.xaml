@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PlantillaDesktopAppAndroidIOS.Pages.Espera.LoadingPage"
+             Title="LoadingPage">
+    <Grid RowDefinitions="*, Auto" Padding="40">
+
+        <VerticalStackLayout Grid.Row="0" VerticalOptions="Center" Spacing="20">
+            <Image Source="logo_app.png" HeightRequest="120" HorizontalOptions="Center" />
+
+            <ActivityIndicator IsRunning="True" Color="#2196F3" />
+
+            <Label x:Name="LblEstado" 
+                   Text="Iniciando sistema..." 
+                   HorizontalOptions="Center" 
+                   FontSize="16"
+                   TextColor="#333333" />
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Grid.Row="1" Spacing="10">
+            <ProgressBar x:Name="MainProgressBar" Progress="0" ProgressColor="#2196F3" />
+            <Label x:Name="LblProgreso" 
+                   Text="0%" 
+                   HorizontalOptions="Center" 
+                   FontSize="12" 
+                   TextColor="Gray" />
+        </VerticalStackLayout>
+
+    </Grid>
+</ContentPage>

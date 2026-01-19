@@ -24,10 +24,7 @@ namespace PlantillaDesktopAppAndroidIOS.Service
             }
         }
 
-        internal object Get(object p)
-        {
-            throw new NotImplementedException();
-        }
+   
 
         private static HttpResponse BuildResponse(HttpWebResponse httpResponse)
         {
