@@ -37,6 +37,12 @@ public partial class SingUp : ContentPage , IPublicPage
         // Oculta el mensaje de error si el email es válido
         LabelErrorEmail.IsVisible = false;
 
+        App.RegistroActual.Nombre = EntryNombre.Text;
+        App.RegistroActual.Apellidos = EntryApellidos.Text;
+        App.RegistroActual.Correo = EntryEmail.Text ;
+        App.RegistroActual.Telefono = EntryTelefono.Text;
+        App.RegistroActual.CodigoPromocion = EntryPromo.Text;
+
         // Aquí iría tu lógica para guardar los datos
         await DisplayAlertAsync("Éxito", $"Bienvenido {EntryNombre.Text}, registro completado.", "OK");
         // await Shell.Current.GoToAsync("//public_main");

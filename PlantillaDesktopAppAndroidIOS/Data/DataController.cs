@@ -21,6 +21,8 @@ namespace PlantillaDesktopAppAndroidIOS.Data
         }
 
 
+
+
         /*Modelo de datos de los banners en BD obtenidas directamente de la API*/
         public partial class BannerModel
         {
@@ -43,6 +45,38 @@ namespace PlantillaDesktopAppAndroidIOS.Data
                 }
             }
         }
+
+
+
+
+        /*Ubicacion obtenida de registro de usuario */
+        public partial class UbicacionUser
+        {
+            public string Latitude { get; set; }
+            public string Longitude { get; set; }
+
+        }
+
+        /*Información obtenida de registro de usuario */
+        public partial class InfoUsuarioModel
+        {
+            public string Nombre { get; set; }
+            public int Rol { get; set; }
+            public string Usuario { get; set; }
+            public string pass { get; set; }
+
+            public string Ubicacion { get; set; }
+            public string Apellidos { get; set; }
+            public string Correo { get; set; }
+            public string Telefono { get; set; }
+            public string CodigoPromocion { get; set; }
+            public Nullable<System.DateTime> FechaNacimiento { get; set; }
+            public Nullable<bool> TerminosCondiciones { get; set; }
+            public Nullable<bool> UsuarioValidado { get; set; }
+        }
+
+
+
 
         /*Modelo de datos de las imagenes en BD obtenidas directamente de la API*/
         public partial class Cat_Imagenes

@@ -127,6 +127,7 @@ public partial class PassView : ContentPage, IPublicPage
     {
         // Aquí iría la lógica para pasar la información a la siguiente vista
         await DisplayAlertAsync("Super", "Has creado tu contraseña correctamente.", "Siguiente");
+        App.RegistroActual.pass = EntryPass.Text;
         // Navegar a la página de Términos y Condiciones
         await Shell.Current.GoToAsync("//TermsPagina");
     }

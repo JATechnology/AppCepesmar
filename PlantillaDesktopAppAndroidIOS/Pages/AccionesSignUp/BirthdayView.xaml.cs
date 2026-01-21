@@ -33,6 +33,8 @@ public partial class BirthdayView : ContentPage, IPublicPage
         }
         else
         {
+
+            App.RegistroActual.FechaNacimiento = PickerFecha.Date;
             // Lógica para guardar y continuar
             await Shell.Current.GoToAsync("//Passvista");
         }

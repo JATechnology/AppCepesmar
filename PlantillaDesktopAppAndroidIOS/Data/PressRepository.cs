@@ -38,7 +38,7 @@ namespace PlantillaDesktopAppAndroidIOS.Data
             // Construir la URL con el parámetro de destino
             string url = "getImages?destino=" + destino ;
             // Realizar la solicitud GET a la API
-            var response = _webServices.Get(ValuesServices.ApiUrl + url);
+            var response = _webServices.Get(ValuesServices.ApiUrlAnd + url);
             // Deserializar el contenido de la respuesta en una lista de Cat_Imagenes y devolverla
             return Newtonsoft.Json.JsonConvert.DeserializeObject<List<Cat_Imagenes>>(response.Content);
         }
@@ -51,7 +51,7 @@ namespace PlantillaDesktopAppAndroidIOS.Data
             // Construir la URL para listar categorías
             string url = "ListarCategoria";
             // Realizar la solicitud GET a la API
-            var response = _webServices.Get(ValuesServices.ApiUrl + url);
+            var response = _webServices.Get(ValuesServices.ApiUrlAnd + url);
             // Deserializar el contenido de la respuesta en una lista de Cat_Categorias y devolverla
             return Newtonsoft.Json.JsonConvert.DeserializeObject<List<Cat_Categorias>>(response.Content);
         }

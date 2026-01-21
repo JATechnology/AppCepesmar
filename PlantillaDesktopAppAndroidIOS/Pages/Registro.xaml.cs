@@ -1,5 +1,6 @@
 using CommunityToolkit.Mvvm.Input;
 using PlantillaDesktopAppAndroidIOS.Interfaces;
+using static PlantillaDesktopAppAndroidIOS.Data.DataController;
 
 namespace PlantillaDesktopAppAndroidIOS.Pages;
 
@@ -19,9 +20,14 @@ public partial class Registro : ContentPage, IPublicPage
 
         if (isPermissionGranted)
         {
-            await DisplayAlert("Éxito", "Permisos concedidos. Ahora puedes continuar tu registro.", "OK");
+            await DisplayAlertAsync("Éxito", "Permisos concedidos. Ahora puedes continuar tu registro.", "OK");
 
+            var localizacion=await GetCurrentLocation();
+
+            // Guardamos en el objeto global de App
+            App.RegistroActual.Ubicacion = localizacion[0].Latitude +","+ localizacion[0].Longitude;
             
+
             // Llama a la ruta registrada "subAcciones"
             MainThread.BeginInvokeOnMainThread(async () =>
             {
@@ -54,6 +60,30 @@ public partial class Registro : ContentPage, IPublicPage
         }
         // Retornamos true si el permiso fue concedido
         return status == PermissionStatus.Granted;
+    }
+
+    private async Task<List<UbicacionUser>> GetCurrentLocation()
+    {
+        var location = await Geolocation.Default.GetLocationAsync(new GeolocationRequest(
+            GeolocationAccuracy.Medium, TimeSpan.FromSeconds(10)));
+
+        if (location != null)
+        {
+            //await DisplayAlert("Ubicación Obtenida",
+            //    $"Lat: {location.Latitude}, Long: {location.Longitude}", "Genial");
+
+            return new List<UbicacionUser>
+            {
+                new UbicacionUser
+                {
+                    Latitude = location.Latitude.ToString(),
+                    Longitude = location.Longitude.ToString()
+                }
+            };
+            // Aquí podrías navegar a la siguiente interfaz si quisieras
+            // await Shell.Current.GoToAsync("//SiguientePagina");
+        }
+        return null;
     }
 
 

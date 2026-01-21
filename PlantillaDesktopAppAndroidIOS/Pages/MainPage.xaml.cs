@@ -34,7 +34,7 @@ namespace PlantillaDesktopAppAndroidIOS.Pages
             string pass = PasswordEntry.Text;
 
                 /*Pruebas */
-                usuario = "leorodriguez";
+                usuario = "leo@mail.com";
                 pass = "Pruebita";
 
                 // Serializar los datos a JSON

@@ -1,9 +1,10 @@
-﻿using Microsoft.Maui.Controls.PlatformConfiguration.AndroidSpecific.AppCompat;
+﻿using Microsoft.Maui.Controls; // Esta es la importante
+using Microsoft.Maui.Controls.PlatformConfiguration.AndroidSpecific.AppCompat;
 using PlantillaDesktopAppAndroidIOS.Classes;
 using PlantillaDesktopAppAndroidIOS.Pages;
-using Microsoft.Maui.Controls; // Esta es la importante
-using Application = Microsoft.Maui.Controls.Application;
 using PlantillaDesktopAppAndroidIOS.Service;
+using static PlantillaDesktopAppAndroidIOS.Data.DataController;
+using Application = Microsoft.Maui.Controls.Application;
 using NavigationPage = Microsoft.Maui.Controls.NavigationPage;
 
 
@@ -30,7 +31,12 @@ namespace PlantillaDesktopAppAndroidIOS
         // Propiedad pública para acceder al servicio de notificaciones desde una db local
         public static NotificationService NotificationService =>
             _notificationService ??= new NotificationService(Path.Combine(FileSystem.AppDataDirectory, "mariscos.db3"));
-       
+
+
+        // Propiedad global para el registro en curso
+        public static InfoUsuarioModel RegistroActual { get; set; } = new InfoUsuarioModel();
+
+
         public App()
         {
             InitializeComponent();
