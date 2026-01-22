@@ -1,3 +1,5 @@
+using PlantillaDesktopAppAndroidIOS.Data;
+
 namespace PlantillaDesktopAppAndroidIOS.Pages.AccionesSignUp;
 
 public partial class TermsPage : ContentPage
@@ -6,7 +8,8 @@ public partial class TermsPage : ContentPage
 	{
 		InitializeComponent();
 	}
-
+    // Instancia del repositorio de servicios (simulado)
+    PressRepository serviapp = new PressRepository();
     // Se ejecuta cada vez que alguien marca o desmarca un checkbox
     private void OnCheckboxChanged(object sender, CheckedChangedEventArgs e)
     {
@@ -34,6 +37,14 @@ public partial class TermsPage : ContentPage
             BtnAceptar.BackgroundColor = Colors.Gray;
         }
     }
+    // cuando se toca el aviso de términos
+    private async void OnAvisoTapped(object sender, EventArgs e)
+    {
+        // Aquí podrías abrir un PDF o una URL
+        await Launcher.Default.OpenAsync("https://tusitio.com/terminos");
+    }
+
+
     // Evento al hacer clic en "Leer Términos y Condiciones"
     private async void OnLeerTerminosClicked(object sender, EventArgs e)
     {
@@ -46,8 +57,15 @@ public partial class TermsPage : ContentPage
         // Verificamos nuevamente si ambos checkboxes están marcados
         if (CheckTerms1.IsChecked && CheckTerms2.IsChecked)
         {
+
+
             // Mostrar alerta de confirmación
             await DisplayAlertAsync("¡Atención!", "Has Aceptado los términos y condiciones.", "Siguiente");
+            App.RegistroActual.TerminosCondiciones = true;
+
+            // Llamada al servicio para tokenizar el correo
+            serviapp.Tokenizar(App.RegistroActual.Correo);
+
 
             // Navegación final al AppShell principal
             await Shell.Current.GoToAsync("//VersPagina");

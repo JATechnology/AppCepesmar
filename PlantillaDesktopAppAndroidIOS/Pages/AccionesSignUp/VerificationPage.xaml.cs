@@ -1,3 +1,4 @@
+using PlantillaDesktopAppAndroidIOS.Data;
 using PlantillaDesktopAppAndroidIOS.Interfaces;
 using static System.Runtime.CompilerServices.RuntimeHelpers;
 
@@ -6,8 +7,10 @@ namespace PlantillaDesktopAppAndroidIOS.Pages.AccionesSignUp;
 public partial class VerificationPage : ContentPage, IPublicPage
 {
     // Temporizador de 30 segundos para reenviar código
-    private int _secondsLeft = 30;
+    private int _secondsLeft = 60;
     private bool _canResend = false;
+    // Instancia del repositorio de servicios (simulado)
+    PressRepository serviapp = new PressRepository();
     public VerificationPage()
 	{
 		InitializeComponent();
@@ -54,11 +57,21 @@ public partial class VerificationPage : ContentPage, IPublicPage
         // Obtener el código ingresado
         string code = EntryCode.Text;
 
+        // Llamada al servicio para des-tokenizar y validar el código
+        var destok =serviapp.DesTokenizar(code);
+
+
         // Simulación de validación (ejemplo: el código correcto es 123456)
-        if (code == "123456")
+        if (destok[0].Resultado.Contains("EXITO"))
         {
             // Código correcto
             LblError.IsVisible = false;
+
+
+
+            serviapp.RegistroUsuario(App.RegistroActual.Ubicacion, App.RegistroActual.Nombre, App.RegistroActual.Apellidos, App.RegistroActual.Correo, App.RegistroActual.Telefono, App.RegistroActual.CodigoPromocion, App.RegistroActual.FechaNacimiento, App.RegistroActual.TerminosCondiciones,true, App.RegistroActual.pass);
+
+
             // Mostrar mensaje de éxito
             await DisplayAlertAsync("¡Bienvenido!", "Código se ha validado correctamente. Ahora podras ingresar.", "Finalizar");
 

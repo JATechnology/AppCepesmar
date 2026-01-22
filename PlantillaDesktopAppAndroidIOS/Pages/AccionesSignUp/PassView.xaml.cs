@@ -119,10 +119,14 @@ public partial class PassView : ContentPage, IPublicPage
             BtnFinalizar.BackgroundColor = Colors.Gray;
         }
     }
+    // cuando se toca el aviso de términos
+    private async void OnAvisoTapped(object sender, EventArgs e)
+    {
+        // Aquí podrías abrir un PDF o una URL
+        await Launcher.Default.OpenAsync("https://tusitio.com/terminos");
+    }
 
-   
-
-
+    // Evento al hacer clic en el botón Finalizar
     private async void OnFinalizarClicked(object sender, EventArgs e)
     {
         // Aquí iría la lógica para pasar la información a la siguiente vista

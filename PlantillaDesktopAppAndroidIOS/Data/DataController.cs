@@ -71,7 +71,7 @@ namespace PlantillaDesktopAppAndroidIOS.Data
             public string Telefono { get; set; }
             public string CodigoPromocion { get; set; }
             public Nullable<System.DateTime> FechaNacimiento { get; set; }
-            public Nullable<bool> TerminosCondiciones { get; set; }
+            public bool TerminosCondiciones { get; set; }
             public Nullable<bool> UsuarioValidado { get; set; }
         }
 
@@ -101,8 +101,23 @@ namespace PlantillaDesktopAppAndroidIOS.Data
         }
 
 
+        // Modelo de resultado del procedimiento almacenado para generar token de registro
+        public partial class sp_GenerarTokenRegistro_Result
+        {
+            public int mailitem_id { get; set; }
+            public string recipients { get; set; }
+            public string subject { get; set; }
+            public string sent_status { get; set; }
+            public Nullable<System.DateTime> sent_date { get; set; }
+            public string error_description { get; set; }
+        }
 
-
+        // Modelo de resultado del procedimiento almacenado para validar token de registro
+        public partial class sp_ValidarToken_Result
+        {
+            public string Resultado { get; set; }
+            public string Mensaje { get; set; }
+        }
 
 
         /*Modelo de notificaciones leidas*/

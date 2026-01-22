@@ -110,4 +110,12 @@ public partial class Registro : ContentPage, IPublicPage
     }
 
 
+    // Evento al hacer clic en "Leer Términos y Condiciones"
+    private async void OnAvisoTapped(object sender, EventArgs e)
+    {
+        // Aquí podrías abrir un PDF o una URL
+        await Launcher.Default.OpenAsync("https://tusitio.com/terminos");
+    }
+
+
 }

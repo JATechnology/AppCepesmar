@@ -27,9 +27,9 @@ Shell.FlyoutBehavior="Disabled">
         <VerticalStackLayout Spacing="5">
             <Label Text="Código de validación" FontAttributes="Bold" />
             <Entry x:Name="EntryCode" 
-                   Placeholder="000000" 
-                   Keyboard="Numeric" 
-                   MaxLength="6"
+                   Placeholder="ABC000" 
+                   Keyboard="Text" 
+                   MaxLength="8"
                    HorizontalTextAlignment="Center"
                    FontSize="20"
                    HeightRequest="50"/>

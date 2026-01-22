@@ -62,9 +62,15 @@ public partial class SingUp : ContentPage , IPublicPage
     private async void OnAvisoPrivacidadTapped(object sender, EventArgs e)
     {
         // Aquí podrías abrir un sitio web o navegar a otra página
-        await DisplayAlert("Aviso de Privacidad", "Aquí va el texto legal de tu empresa...", "Entendido");
+        await DisplayAlertAsync("Aviso de Privacidad", "Aquí va el texto legal de tu empresa...", "Entendido");
     }
 
+
+    private async void OnAvisoTapped(object sender, EventArgs e)
+    {
+        // Aquí podrías abrir un PDF o una URL
+        await Launcher.Default.OpenAsync("https://tusitio.com/terminos");
+    }
 
 
     // Sobrescribimos el comportamiento del botón de retroceso

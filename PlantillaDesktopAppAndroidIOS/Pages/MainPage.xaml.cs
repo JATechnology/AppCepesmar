@@ -32,10 +32,8 @@ namespace PlantillaDesktopAppAndroidIOS.Pages
                 // 2. Obtener los datos ingresados por el usuario
                 string usuario =UsernameEntry.Text;
             string pass = PasswordEntry.Text;
+                char separator = '@';
 
-                /*Pruebas */
-                usuario = "leo@mail.com";
-                pass = "Pruebita";
 
                 // Serializar los datos a JSON
                 string response = JsonSerializer.Serialize(service.Getosd(usuario, pass));
@@ -60,7 +58,7 @@ namespace PlantillaDesktopAppAndroidIOS.Pages
                 // 1. Guardar la sesión y datos en SecureStorage
                 await AuthService.LoginAsync(fakeToken, userId, usuario);
                     // Mostrar mensaje de bienvenida
-                    await DisplayAlertAsync("Éxito", $"Bienvenido, {usuario}.", "OK");
+                    await DisplayAlertAsync("Éxito", $"Bienvenido, {usuario.Split(separator)[0]}.", "OK");
 
                 // 2. Navegar a la interfaz principal (AppShell)
                     MainThread.BeginInvokeOnMainThread(async () =>
